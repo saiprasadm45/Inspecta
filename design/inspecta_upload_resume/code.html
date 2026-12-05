@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload Resume — Inspecta</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#93d5ad",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-container": "#ffd7d8",
+            "on-tertiary-fixed-variant": "#723339",
+            "on-secondary-fixed-variant": "#005231",
+            "error-container": "#93000a",
+            "primary-container": "#2f6f4e",
+            "surface-container-high": "#292a2c",
+            "on-secondary-container": "#8adbaa",
+            "surface-tint": "#93d5ad",
+            "on-primary-fixed": "#002111",
+            "on-tertiary-fixed": "#3a0810",
+            "outline": "#8a938b",
+            "tertiary-fixed": "#ffdada",
+            "primary-fixed-dim": "#93d5ad",
+            "surface-bright": "#38393b",
+            "surface-variant": "#343537",
+            "secondary-container": "#00623b",
+            "surface": "#121315",
+            "secondary-fixed": "#a2f4c1",
+            "surface-container": "#1f2022",
+            "tertiary-container": "#944f54",
+            "inverse-surface": "#e3e2e5",
+            "secondary": "#87d7a7",
+            "on-primary": "#003921",
+            "primary-fixed": "#aef1c8",
+            "on-error": "#690005",
+            "on-tertiary": "#561e24",
+            "error": "#ffb4ab",
+            "on-surface-variant": "#bfc9c0",
+            "tertiary": "#ffb2b6",
+            "tertiary-fixed-dim": "#ffb2b6",
+            "outline-variant": "#404942",
+            "on-background": "#e3e2e5",
+            "surface-container-highest": "#343537",
+            "background": "#121315",
+            "on-primary-container": "#acefc6",
+            "inverse-on-surface": "#303033",
+            "on-secondary-fixed": "#002111",
+            "surface-dim": "#121315",
+            "secondary-fixed-dim": "#87d7a7",
+            "surface-container-lowest": "#0d0e10",
+            "inverse-primary": "#296a49",
+            "on-surface": "#e3e2e5",
+            "on-secondary": "#003920",
+            "on-primary-fixed-variant": "#095133",
+            "surface-container-low": "#1b1c1e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xl": "2rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Manrope"],
+            "label-md": ["Geist"],
+            "label-sm": ["Geist"],
+            "display-lg": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "label-lg": ["Geist"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.025em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-inverse-surface dark:bg-surface text-surface dark:text-on-surface font-body-md text-body-md antialiased transition-colors duration-150">
+<!-- TopNavBar -->
+<header class="w-full bg-inverse-surface dark:bg-surface sticky top-0 z-30 shadow-sm dark:shadow-none">
+<nav class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-8 py-4">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 text-headline-sm font-headline-sm font-bold tracking-tight text-surface dark:text-on-surface" href="#">
+<span class="material-symbols-outlined text-primary-container dark:text-primary text-[22px]" data-icon="verified_user">verified_user</span>
+<span>Inspecta</span>
+</a>
+<div class="hidden md:flex items-center gap-1">
+<a class="px-3 py-1.5 rounded-lg text-label-lg font-label-lg text-surface-variant dark:text-on-surface-variant hover:text-surface dark:hover:text-on-surface hover:bg-on-surface/5 dark:hover:bg-surface-container-high transition-colors duration-150" href="#how-it-works">How it works</a>
+<a class="px-3 py-1.5 rounded-lg text-label-lg font-label-lg text-surface-variant dark:text-on-surface-variant hover:text-surface dark:hover:text-on-surface hover:bg-on-surface/5 dark:hover:bg-surface-container-high transition-colors duration-150" href="#privacy">Privacy</a>
+<a class="px-3 py-1.5 rounded-lg text-label-lg font-label-lg text-surface-variant dark:text-on-surface-variant hover:text-surface dark:hover:text-on-surface hover:bg-on-surface/5 dark:hover:bg-surface-container-high transition-colors duration-150" href="#github">GitHub</a>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Toggle dark mode" class="p-2 rounded-lg text-surface-variant dark:text-on-surface-variant hover:text-surface dark:hover:text-on-surface hover:bg-on-surface/5 dark:hover:bg-surface-container-high transition-colors duration-150" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-[20px] block" data-icon="dark_mode" id="theme-icon">dark_mode</span>
+</button>
+<a class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-label-lg font-label-lg hover:bg-secondary-container transition-colors duration-150" href="#upload">
+          Upload Resume
+        </a>
+</div>
+</nav>
+</header>
+<!-- Main Upload Workspace -->
+<main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-8 py-12 sm:py-20" id="upload">
+<div class="w-full max-w-xl mx-auto flex flex-col items-center text-center">
+<!-- Headline -->
+<h1 class="font-display-lg-mobile text-display-lg-mobile sm:font-display-lg sm:text-display-lg text-surface dark:text-on-surface mb-3">
+        Let's inspect your resume.
+      </h1>
+<p class="font-body-lg text-body-lg text-surface-variant dark:text-on-surface-variant mb-10 max-w-md">
+        Verify claims, citations, and links locally in your browser with zero data retention.
+      </p>
+<!-- Drag and Drop Zone -->
+<div class="w-full">
+<input accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr-only" id="resume-file-input" type="file"/>
+<div aria-label="Upload or drag and drop your resume in DOCX or PDF" class="w-full rounded-xl border border-dashed border-outline dark:border-outline-variant bg-on-surface/5 dark:bg-surface-container-low hover:bg-on-surface/10 dark:hover:bg-surface-container hover:border-primary-container dark:hover:border-primary transition-colors duration-150 p-10 sm:p-12 cursor-pointer flex flex-col items-center justify-center text-center focus:outline-none focus:ring-2 focus:ring-primary-container dark:focus:ring-primary" id="drop-zone" role="button" tabindex="0">
+<div class="w-12 h-12 rounded-xl bg-on-surface/10 dark:bg-surface-container-high border border-outline/30 dark:border-outline-variant flex items-center justify-center mb-5 text-primary-container dark:text-primary">
+<span class="material-symbols-outlined text-[24px]" data-icon="upload_file">upload_file</span>
+</div>
+<p class="font-body-lg text-body-lg text-surface dark:text-on-surface mb-2">
+            Upload or drag and drop your resume in DOCX or PDF.
+          </p>
+<p class="font-body-md text-body-md text-surface-variant dark:text-on-surface-variant mb-6">
+            Maximum file size 10 MB
+          </p>
+<!-- File-type Badges -->
+<div class="flex items-center justify-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-on-surface/5 dark:bg-surface-container border border-outline/30 dark:border-outline-variant font-label-md text-label-md text-surface-variant dark:text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-primary"></span>
+              PDF
+            </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-on-surface/5 dark:bg-surface-container border border-outline/30 dark:border-outline-variant font-label-md text-label-md text-surface-variant dark:text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-primary"></span>
+              DOCX
+            </span>
+</div>
+</div>
+<!-- Error Message (Hidden by default) -->
+<div class="hidden mt-3 px-4 py-2.5 rounded-lg bg-error-container/20 border border-error/40 text-error font-body-md text-body-md text-left flex items-center gap-2" id="file-error">
+<span class="material-symbols-outlined text-[18px]" data-icon="error">error</span>
+<span id="file-error-text">Please select a valid PDF or DOCX file.</span>
+</div>
+<!-- Selected File Preview State (Hidden by default) -->
+<div class="hidden mt-4 w-full rounded-xl bg-on-surface/5 dark:bg-surface-container border border-outline/30 dark:border-outline-variant p-4 flex items-center justify-between gap-4 text-left" id="file-preview">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center shrink-0 text-primary-container dark:text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-surface dark:text-on-surface truncate" id="file-name">resume.pdf</p>
+<p class="font-label-md text-label-md text-surface-variant dark:text-on-surface-variant" id="file-size">0 KB</p>
+</div>
+</div>
+<button aria-label="Remove selected file" class="p-2 rounded-lg text-surface-variant dark:text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors duration-150 shrink-0" id="remove-file-btn" type="button">
+<span class="material-symbols-outlined text-[20px] block" data-icon="close">close</span>
+</button>
+</div>
+<!-- Privacy Indicator -->
+<div class="mt-6 flex items-center justify-center gap-2 text-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary-container dark:text-primary" data-icon="lock">lock</span>
+<span class="font-label-md text-label-md">Your file is parsed in memory and never stored.</span>
+</div>
+<!-- Primary CTA -->
+<div class="mt-8">
+<button class="w-full sm:w-auto min-w-[220px] px-6 py-3 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg hover:bg-secondary-container disabled:opacity-40 disabled:pointer-events-none transition-colors duration-150 inline-flex items-center justify-center gap-2" disabled="" id="submit-btn" type="button">
+<span id="submit-btn-text">Submit for inspection</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-on-surface/5 dark:bg-surface-container-low border-t border-outline/20 dark:border-outline-variant">
+<div class="flex flex-col sm:flex-row justify-between items-center gap-4 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6">
+<p class="font-body-md text-body-md text-surface-variant dark:text-on-surface-variant text-center sm:text-left">
+        © 2025 Inspecta. Privacy-first resume proof auditor.
+      </p>
+<div class="flex flex-wrap items-center justify-center gap-6">
+<a class="font-label-md text-label-md text-surface-variant dark:text-on-surface-variant hover:text-surface dark:hover:text-on-surface transition-colors duration-150" href="#how-it-works">How it works</a>
+<a class="font-label-md text-label-md text-surface-variant dark:text-on-surface-variant hover:text-surface dark:hover:text-on-surface transition-colors duration-150" href="#privacy">Privacy</a>
+<a class="font-label-md text-label-md text-surface-variant dark:text-on-surface-variant hover:text-surface dark:hover:text-on-surface transition-colors duration-150" href="#github">GitHub</a>
+<a class="font-label-md text-label-md text-surface-variant dark:text-on-surface-variant hover:text-surface dark:hover:text-on-surface transition-colors duration-150" href="#security">Security</a>
+</div>
+</div>
+</footer>
+<script>
+    // Dark / Light Theme Toggle
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    function updateThemeIcon() {
+      if (htmlEl.classList.contains('dark')) {
+        themeIcon.textContent = 'light_mode';
+      } else {
+        themeIcon.textContent = 'dark_mode';
+      }
+    }
+
+    updateThemeIcon();
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      updateThemeIcon();
+    });
+
+    // File Upload & Drag-and-Drop Interactions
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('resume-file-input');
+    const filePreview = document.getElementById('file-preview');
+    const fileNameEl = document.getElementById('file-name');
+    const fileSizeEl = document.getElementById('file-size');
+    const removeFileBtn = document.getElementById('remove-file-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const submitBtnText = document.getElementById('submit-btn-text');
+    const fileError = document.getElementById('file-error');
+    const fileErrorText = document.getElementById('file-error-text');
+
+    let selectedFile = null;
+
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    function isValidFile(file) {
+      const validTypes = [
+        'application/pdf',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      ];
+      const ext = file.name.split('.').pop().toLowerCase();
+      return validTypes.includes(file.type) || ext === 'pdf' || ext === 'docx';
+    }
+
+    function handleFile(file) {
+      fileError.classList.add('hidden');
+      if (!file) return;
+
+      if (!isValidFile(file)) {
+        fileErrorText.textContent = 'Unsupported format. Please upload a PDF or DOCX file.';
+        fileError.classList.remove('hidden');
+        return;
+      }
+
+      if (file.size > 10 * 1024 * 1024) {
+        fileErrorText.textContent = 'File exceeds the 10 MB limit.';
+        fileError.classList.remove('hidden');
+        return;
+      }
+
+      selectedFile = file;
+      fileNameEl.textContent = file.name;
+      fileSizeEl.textContent = formatBytes(file.size);
+      filePreview.classList.remove('hidden');
+      submitBtn.disabled = false;
+    }
+
+    function clearFile() {
+      selectedFile = null;
+      fileInput.value = '';
+      filePreview.classList.add('hidden');
+      fileError.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtnText.textContent = 'Submit for inspection';
+    }
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        handleFile(e.target.files[0]);
+      }
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-primary-container', 'dark:border-primary', 'bg-on-surface/10', 'dark:bg-surface-container');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-primary-container', 'dark:border-primary', 'bg-on-surface/10', 'dark:bg-surface-container');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-primary-container', 'dark:border-primary', 'bg-on-surface/10', 'dark:bg-surface-container');
+      if (e.dataTransfer.files.length > 0) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    removeFileBtn.addEventListener('click', clearFile);
+
+    submitBtn.addEventListener('click', () => {
+      if (!selectedFile) return;
+      submitBtn.disabled = true;
+      submitBtnText.textContent = 'Parsing in memory...';
+      setTimeout(() => {
+        submitBtnText.textContent = 'Ready for audit';
+        submitBtn.disabled = false;
+      }, 1200);
+    });
+  </script>
+</body></html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inspecta — Live Scanning</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    :root {
+      color-scheme: light;
+      --color-surface: 246 244 239;
+      --color-background: 246 244 239;
+      --color-surface-dim: 246 244 239;
+      --color-surface-container-lowest: 255 255 255;
+      --color-surface-container-low: 239 236 229;
+      --color-surface-container: 231 227 218;
+      --color-surface-container-high: 222 217 206;
+      --color-surface-container-highest: 212 207 195;
+      --color-surface-variant: 212 207 195;
+      --color-surface-bright: 250 248 244;
+      --color-on-surface: 28 30 29;
+      --color-on-background: 28 30 29;
+      --color-on-surface-variant: 78 84 80;
+      --color-outline-variant: 209 204 192;
+      --color-outline: 122 128 123;
+      --color-primary: 30 107 69;
+      --color-primary-container: 47 111 78;
+      --color-on-primary-container: 242 250 245;
+      --color-secondary: 41 106 73;
+      --color-secondary-container: 33 88 60;
+      --color-tertiary: 163 57 65;
+      --color-tertiary-container: 245 213 215;
+    }
+
+    .dark {
+      color-scheme: dark;
+      --color-surface: 18 19 21;
+      --color-background: 18 19 21;
+      --color-surface-dim: 18 19 21;
+      --color-surface-container-lowest: 13 14 16;
+      --color-surface-container-low: 27 28 30;
+      --color-surface-container: 31 32 34;
+      --color-surface-container-high: 41 42 44;
+      --color-surface-container-highest: 52 53 55;
+      --color-surface-variant: 52 53 55;
+      --color-surface-bright: 56 57 59;
+      --color-on-surface: 227 226 229;
+      --color-on-background: 227 226 229;
+      --color-on-surface-variant: 191 201 192;
+      --color-outline-variant: 64 73 66;
+      --color-outline: 138 147 139;
+      --color-primary: 147 213 173;
+      --color-primary-container: 47 111 78;
+      --color-on-primary-container: 172 239 198;
+      --color-secondary: 135 215 167;
+      --color-secondary-container: 0 98 59;
+      --color-tertiary: 255 178 182;
+      --color-tertiary-container: 148 79 84;
+    }
+
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .progress-ring-circle,
+      .scan-pulse {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#296a49",
+            "tertiary": "rgb(var(--color-tertiary) / <alpha-value>)",
+            "background": "rgb(var(--color-background) / <alpha-value>)",
+            "error-container": "#93000a",
+            "on-error": "#690005",
+            "tertiary-fixed": "#ffdada",
+            "secondary-fixed": "#a2f4c1",
+            "secondary-fixed-dim": "#87d7a7",
+            "outline": "rgb(var(--color-outline) / <alpha-value>)",
+            "surface-container-high": "rgb(var(--color-surface-container-high) / <alpha-value>)",
+            "on-tertiary-container": "#ffd7d8",
+            "on-primary-container": "rgb(var(--color-on-primary-container) / <alpha-value>)",
+            "on-secondary-fixed": "#002111",
+            "surface-container-lowest": "rgb(var(--color-surface-container-lowest) / <alpha-value>)",
+            "on-primary-fixed": "#002111",
+            "primary-fixed": "#aef1c8",
+            "on-secondary": "#003920",
+            "inverse-on-surface": "#303033",
+            "on-surface-variant": "rgb(var(--color-on-surface-variant) / <alpha-value>)",
+            "surface-tint": "rgb(var(--color-primary) / <alpha-value>)",
+            "on-secondary-container": "#8adbaa",
+            "secondary-container": "rgb(var(--color-secondary-container) / <alpha-value>)",
+            "on-background": "rgb(var(--color-on-background) / <alpha-value>)",
+            "on-surface": "rgb(var(--color-on-surface) / <alpha-value>)",
+            "primary-container": "rgb(var(--color-primary-container) / <alpha-value>)",
+            "on-tertiary-fixed-variant": "#723339",
+            "on-secondary-fixed-variant": "#005231",
+            "inverse-surface": "#e3e2e5",
+            "on-error-container": "#ffdad6",
+            "primary-fixed-dim": "#93d5ad",
+            "surface-container": "rgb(var(--color-surface-container) / <alpha-value>)",
+            "on-primary": "#003921",
+            "on-tertiary": "#561e24",
+            "primary": "rgb(var(--color-primary) / <alpha-value>)",
+            "surface-container-highest": "rgb(var(--color-surface-container-highest) / <alpha-value>)",
+            "surface": "rgb(var(--color-surface) / <alpha-value>)",
+            "outline-variant": "rgb(var(--color-outline-variant) / <alpha-value>)",
+            "on-primary-fixed-variant": "#095133",
+            "surface-dim": "rgb(var(--color-surface-dim) / <alpha-value>)",
+            "surface-bright": "rgb(var(--color-surface-bright) / <alpha-value>)",
+            "tertiary-container": "rgb(var(--color-tertiary-container) / <alpha-value>)",
+            "surface-container-low": "rgb(var(--color-surface-container-low) / <alpha-value>)",
+            "tertiary-fixed-dim": "#ffb2b6",
+            "secondary": "rgb(var(--color-secondary) / <alpha-value>)",
+            "on-tertiary-fixed": "#3a0810",
+            "error": "#ffb4ab",
+            "surface-variant": "rgb(var(--color-surface-variant) / <alpha-value>)"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": [
+              "Manrope"
+            ],
+            "display-lg-mobile": [
+              "Manrope"
+            ],
+            "display-lg": [
+              "Manrope"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Manrope"
+            ],
+            "label-md": [
+              "Geist"
+            ],
+            "label-lg": [
+              "Geist"
+            ],
+            "label-sm": [
+              "Geist"
+            ],
+            "headline-lg": [
+              "Manrope"
+            ]
+          },
+          "fontSize": {
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg": [
+              "44px",
+              {
+                "lineHeight": "52px",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container transition-colors duration-200">
+<header class="w-full bg-surface border-b border-outline-variant sticky top-0 z-30 transition-colors duration-200">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 text-headline-sm font-headline-sm text-on-surface tracking-tight" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container border border-primary"></span>
+<span>Inspecta</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+<a class="nav-link px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150" data-info="Local-first resume parsing extracts claims and verifies them against live endpoints." href="#how-it-works">How it works</a>
+<a class="nav-link px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150" data-info="Zero retention: all documents are processed ephemerally in your browser session." href="#privacy">Privacy</a>
+<a class="nav-link px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150" data-info="Open-source verification probes available at github.com/inspecta." href="#github">GitHub</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Toggle dark mode" aria-pressed="true" class="p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 border border-transparent hover:border-outline-variant" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-[20px] leading-none" data-icon="dark_mode">dark_mode</span>
+</button>
+<input accept=".pdf,.doc,.docx,.txt" class="hidden" id="resume-file-input" type="file"/>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg hover:bg-secondary-container active:scale-[0.98] transition-all duration-150 border border-outline-variant cursor-pointer" id="upload-resume-btn" type="button">
+          Upload Resume
+        </button>
+</div>
+</div>
+</header>
+<div class="w-full bg-surface-container-low border-b border-outline-variant transition-colors duration-200">
+<div class="max-w-7xl mx-auto px-8 py-2.5 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-2.5 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="shield_lock">shield_lock</span>
+<span>Local-first parsing · Zero retention · Ephemeral verification session</span>
+</div>
+<div class="flex items-center gap-4 font-label-md text-label-md text-on-surface-variant">
+<span>Document: <span class="text-on-surface" id="doc-filename">alex_rivera_cv_2025.pdf</span></span>
+<span class="hidden sm:inline text-outline-variant">|</span>
+<span class="hidden sm:inline">Session ID: <span class="text-on-surface">insp_9f2a4c</span></span>
+</div>
+</div>
+</div>
+<main class="flex-1 w-full max-w-7xl mx-auto px-8 py-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<section aria-label="Resume Document Preview" class="lg:col-span-7 bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden transition-colors duration-200">
+<div class="px-6 py-4 bg-surface-container border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="description">description</span>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Extracted Document</h1>
+</div>
+<span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+            5 claims detected
+          </span>
+</div>
+<div class="p-8 space-y-6 bg-surface-container-lowest transition-colors duration-200">
+<div class="border-b border-outline-variant pb-6">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Alex Rivera</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Senior Systems Engineer</p>
+<div class="flex flex-wrap items-center gap-2.5 mt-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary-container/25 border border-primary/30 text-primary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                alex@rivera.dev
+              </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary-container/25 border border-primary/30 text-primary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                https://alexrivera.dev
+              </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                github.com/arivera
+              </span>
+</div>
+</div>
+<div class="space-y-2">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Summary</h3>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              Distributed systems engineer with 8+ years designing fault-tolerant storage engines, consensus protocols, and low-latency observability pipelines in Rust and Go.
+            </p>
+</div>
+<div class="space-y-4">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Experience</h3>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-baseline justify-between gap-2">
+<p class="font-label-lg text-label-lg text-on-surface">Staff Infrastructure Engineer · Meridian Cloud</p>
+<span class="font-label-md text-label-md text-on-surface-variant">2022 – Present</span>
+</div>
+<ul class="list-disc list-inside space-y-1.5 font-body-md text-body-md text-on-surface-variant">
+<li>Architected multi-region Raft consensus layer handling 140k writes/sec with sub-12ms p99 tail latency.</li>
+<li>Published internal benchmarks and architecture notes on <span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md">https://alexrivera.dev</span>.</li>
+</ul>
+</div>
+<div class="space-y-1.5 pt-2">
+<div class="flex flex-wrap items-baseline justify-between gap-2">
+<p class="font-label-lg text-label-lg text-on-surface">Senior Systems Engineer · Lattice Data</p>
+<span class="font-label-md text-label-md text-on-surface-variant">2019 – 2022</span>
+</div>
+<ul class="list-disc list-inside space-y-1.5 font-body-md text-body-md text-on-surface-variant">
+<li>Led storage engine team building LSM-tree compaction scheduler in Rust.</li>
+<li>Reduced cold-start recovery time by 62% across 400+ production nodes.</li>
+</ul>
+</div>
+</div>
+<div class="space-y-3 pt-2 border-t border-outline-variant">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Selected Open Source</h3>
+<div class="space-y-2.5">
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label-md text-label-md">
+                    github.com/arivera/distributed-kv
+                  </span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1.5">Embedded key-value store with linearizable reads.</p>
+</div>
+<span class="font-label-md text-label-md text-primary shrink-0">Public · Active</span>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-tertiary-container/20 border border-tertiary/30 text-tertiary font-label-md text-label-md">
+                    github.com/arivera/rust-raft
+                  </span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1.5">Minimal Raft state machine implementation for educational use.</p>
+</div>
+<span class="font-label-md text-label-md text-tertiary shrink-0">Archived</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<aside aria-label="Live Verification Feed" class="lg:col-span-5 bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden transition-colors duration-200">
+<div class="px-6 py-4 bg-surface-container border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="fact_check">fact_check</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Live Verification Feed</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-label-md text-label-md text-on-surface-variant" id="scan-status-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-primary scan-pulse animate-pulse" id="scan-status-dot"></span>
+<span id="scan-status-text">Scanning</span>
+</span>
+</div>
+<div class="p-6 border-b border-outline-variant bg-surface-container-lowest flex items-center gap-6 transition-colors duration-200">
+<div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+<svg aria-hidden="true" class="w-24 h-24" viewbox="0 0 100 100">
+<circle class="text-surface-container-high" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary progress-ring-circle" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-dasharray="263.89" stroke-dashoffset="95" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md text-on-surface leading-none">64%</span>
+</div>
+</div>
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface" id="proof-score-title">Proof Score Calculating</p>
+<p class="font-body-md text-body-md text-on-surface-variant" id="proof-score-desc">4 of 5 verification probes completed. Cross-referencing repository commit history.</p>
+</div>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="px-6 py-4 hover:bg-surface-container transition-colors duration-150 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">Checking portfolio link...</p>
+<p class="font-body-md text-body-md text-on-surface-variant">https://alexrivera.dev · HTTP 200 OK</p>
+</div>
+<div class="flex flex-col items-end gap-1.5 shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-primary-container/25 border border-primary/30 text-primary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Verified
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">142ms</span>
+</div>
+</div>
+<div class="px-6 py-4 hover:bg-surface-container transition-colors duration-150 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">Verifying GitHub profile...</p>
+<p class="font-body-md text-body-md text-on-surface-variant">github.com/arivera · Account active</p>
+</div>
+<div class="flex flex-col items-end gap-1.5 shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-primary-container/25 border border-primary/30 text-primary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Verified
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">184ms</span>
+</div>
+</div>
+<div class="px-6 py-4 hover:bg-surface-container transition-colors duration-150 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">Checking repository accessibility...</p>
+<p class="font-body-md text-body-md text-on-surface-variant">1 private/archived repo (rust-raft)</p>
+</div>
+<div class="flex flex-col items-end gap-1.5 shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-tertiary-container/25 border border-tertiary/30 text-tertiary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Warning
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">318ms</span>
+</div>
+</div>
+<div class="px-6 py-4 bg-surface-container/60 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">Comparing project claims...</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Analyzing Rust &amp; Go commit signatures</p>
+</div>
+<div class="flex flex-col items-end gap-1.5 shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-md text-label-md" id="in-progress-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-outline scan-pulse animate-pulse" id="in-progress-dot"></span>
+<span id="in-progress-text">In progress</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">--</span>
+</div>
+</div>
+<div class="px-6 py-4 hover:bg-surface-container transition-colors duration-150 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">Checking email signals...</p>
+<p class="font-body-md text-body-md text-on-surface-variant">alex@rivera.dev · MX &amp; SPF valid</p>
+</div>
+<div class="flex flex-col items-end gap-1.5 shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-primary-container/25 border border-primary/30 text-primary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Verified
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">89ms</span>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 bg-surface-container border-t border-outline-variant flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant" id="audit-footer-note">Audit report will unlock automatically</span>
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-bright active:scale-[0.98] transition-all duration-150 cursor-pointer" id="cancel-scan-btn" type="button">
+            Cancel Scan
+          </button>
+</div>
+</aside>
+</div>
+</main>
+<footer class="w-full bg-surface-container-low border-t border-outline-variant mt-auto transition-colors duration-200">
+<div class="flex flex-col sm:flex-row justify-between items-center gap-4 w-full max-w-7xl mx-auto px-8 py-6">
+<p class="font-body-md text-body-md text-on-surface-variant">© 2025 Inspecta. Privacy-first resume proof auditor.</p>
+<div class="flex items-center gap-6">
+<a class="nav-link font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" data-info="Local-first resume parsing extracts claims and verifies them against live endpoints." href="#how-it-works">How it works</a>
+<a class="nav-link font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" data-info="Zero retention: all documents are processed ephemerally in your browser session." href="#privacy">Privacy</a>
+<a class="nav-link font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" data-info="Open-source verification probes available at github.com/inspecta." href="#github">GitHub</a>
+<a class="nav-link font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" data-info="All verification requests are sandboxed with strict CSP and TLS." href="#security">Security</a>
+</div>
+</div>
+</footer>
+<div aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-md text-label-md shadow-lg" id="toast-banner" role="status">
+<span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+<span id="toast-message"></span>
+</div>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+    const iconEl = themeToggle.querySelector('.material-symbols-outlined');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      iconEl.textContent = isDark ? 'dark_mode' : 'light_mode';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    });
+
+    // Toast helper
+    const toastBanner = document.getElementById('toast-banner');
+    const toastMessage = document.getElementById('toast-message');
+    let toastTimeout;
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastBanner.classList.remove('hidden');
+      toastBanner.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBanner.classList.add('hidden');
+        toastBanner.classList.remove('flex');
+      }, 3200);
+    }
+
+    // Nav links interactive state
+    document.querySelectorAll('.nav-link').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const info = link.getAttribute('data-info');
+        if (info) showToast(info);
+      });
+    });
+
+    // Upload Resume button
+    const uploadBtn = document.getElementById('upload-resume-btn');
+    const fileInput = document.getElementById('resume-file-input');
+    const docFilename = document.getElementById('doc-filename');
+
+    uploadBtn.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        docFilename.textContent = file.name;
+        showToast(`Loaded "${file.name}" for ephemeral verification.`);
+      }
+    });
+
+    // Cancel / Resume Scan button
+    const cancelScanBtn = document.getElementById('cancel-scan-btn');
+    const scanStatusDot = document.getElementById('scan-status-dot');
+    const scanStatusText = document.getElementById('scan-status-text');
+    const inProgressDot = document.getElementById('in-progress-dot');
+    const inProgressText = document.getElementById('in-progress-text');
+    const proofScoreTitle = document.getElementById('proof-score-title');
+    const auditFooterNote = document.getElementById('audit-footer-note');
+    let scanCancelled = false;
+
+    cancelScanBtn.addEventListener('click', () => {
+      scanCancelled = !scanCancelled;
+      if (scanCancelled) {
+        scanStatusDot.classList.remove('animate-pulse', 'bg-primary');
+        scanStatusDot.classList.add('bg-tertiary');
+        scanStatusText.textContent = 'Cancelled';
+        inProgressDot.classList.remove('animate-pulse');
+        inProgressText.textContent = 'Paused';
+        proofScoreTitle.textContent = 'Scan Paused';
+        auditFooterNote.textContent = 'Scan cancelled by user';
+        cancelScanBtn.textContent = 'Resume Scan';
+        showToast('Verification scan paused.');
+      } else {
+        scanStatusDot.classList.add('animate-pulse', 'bg-primary');
+        scanStatusDot.classList.remove('bg-tertiary');
+        scanStatusText.textContent = 'Scanning';
+        inProgressDot.classList.add('animate-pulse');
+        inProgressText.textContent = 'In progress';
+        proofScoreTitle.textContent = 'Proof Score Calculating';
+        auditFooterNote.textContent = 'Audit report will unlock automatically';
+        cancelScanBtn.textContent = 'Cancel Scan';
+        showToast('Verification scan resumed.');
+      }
+    });
+  </script>
+</body></html>

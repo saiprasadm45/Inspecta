@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inspecta — Resume Proof Audit Report</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#296a49",
+            "tertiary": "#ffb2b6",
+            "background": "#121315",
+            "error-container": "#93000a",
+            "on-error": "#690005",
+            "tertiary-fixed": "#ffdada",
+            "secondary-fixed": "#a2f4c1",
+            "secondary-fixed-dim": "#87d7a7",
+            "outline": "#8a938b",
+            "surface-container-high": "#292a2c",
+            "on-tertiary-container": "#ffd7d8",
+            "on-primary-container": "#acefc6",
+            "on-secondary-fixed": "#002111",
+            "surface-container-lowest": "#0d0e10",
+            "on-primary-fixed": "#002111",
+            "primary-fixed": "#aef1c8",
+            "on-secondary": "#003920",
+            "inverse-on-surface": "#303033",
+            "on-surface-variant": "#bfc9c0",
+            "surface-tint": "#93d5ad",
+            "on-secondary-container": "#8adbaa",
+            "secondary-container": "#00623b",
+            "on-background": "#e3e2e5",
+            "on-surface": "#e3e2e5",
+            "primary-container": "#2f6f4e",
+            "on-tertiary-fixed-variant": "#723339",
+            "on-secondary-fixed-variant": "#005231",
+            "inverse-surface": "#e3e2e5",
+            "on-error-container": "#ffdad6",
+            "primary-fixed-dim": "#93d5ad",
+            "surface-container": "#1f2022",
+            "on-primary": "#003921",
+            "on-tertiary": "#561e24",
+            "primary": "#93d5ad",
+            "surface-container-highest": "#343537",
+            "surface": "#121315",
+            "outline-variant": "#404942",
+            "on-primary-fixed-variant": "#095133",
+            "surface-dim": "#121315",
+            "surface-bright": "#38393b",
+            "tertiary-container": "#944f54",
+            "surface-container-low": "#1b1c1e",
+            "tertiary-fixed-dim": "#ffb2b6",
+            "secondary": "#87d7a7",
+            "on-tertiary-fixed": "#3a0810",
+            "error": "#ffb4ab",
+            "surface-variant": "#343537"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Manrope"],
+            "label-md": ["Geist"],
+            "label-lg": ["Geist"],
+            "label-sm": ["Geist"],
+            "headline-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.025em", "fontWeight": "600" }],
+            "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    /* Smooth theme transition */
+    body {
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] dark:bg-surface text-[#1A1C19] dark:text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full bg-[#FAF8F5] dark:bg-surface border-b border-[#E2DFD7] dark:border-outline-variant sticky top-0 z-30">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 text-headline-sm font-headline-sm text-[#1A1C19] dark:text-on-surface tracking-tight" href="#">
+<span class="w-6 h-6 rounded-lg bg-[#1F6A45] dark:bg-primary-container flex items-center justify-center text-white dark:text-on-primary-container">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+</span>
+<span>Inspecta</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+<a class="px-3 py-1.5 rounded-lg text-label-lg font-label-lg text-[#4A504B] dark:text-on-surface-variant hover:text-[#1A1C19] dark:hover:text-on-surface hover:bg-[#EAE6DD] dark:hover:bg-surface-container-high transition-colors duration-150" href="#">How it works</a>
+<a class="px-3 py-1.5 rounded-lg text-label-lg font-label-lg text-[#4A504B] dark:text-on-surface-variant hover:text-[#1A1C19] dark:hover:text-on-surface hover:bg-[#EAE6DD] dark:hover:bg-surface-container-high transition-colors duration-150" href="#">Privacy</a>
+<a class="px-3 py-1.5 rounded-lg text-label-lg font-label-lg text-[#4A504B] dark:text-on-surface-variant hover:text-[#1A1C19] dark:hover:text-on-surface hover:bg-[#EAE6DD] dark:hover:bg-surface-container-high transition-colors duration-150" href="#">GitHub</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Toggle dark mode" class="p-2 rounded-lg text-[#4A504B] dark:text-on-surface-variant hover:text-[#1A1C19] dark:hover:text-on-surface hover:bg-[#EAE6DD] dark:hover:bg-surface-container-high transition-colors duration-150" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-[20px]" id="theme-icon">dark_mode</span>
+</button>
+<a class="px-4 py-2 rounded-lg bg-[#1F6A45] dark:bg-primary-container text-white dark:text-on-primary-container font-label-lg text-label-lg hover:bg-[#185537] dark:hover:bg-secondary-container transition-colors duration-150" href="#">
+          Upload Resume
+        </a>
+</div>
+</div>
+</header>
+<!-- Subtle Privacy Status Bar -->
+<div class="w-full bg-[#F2EFE9] dark:bg-surface-container-lowest border-b border-[#E2DFD7] dark:border-outline-variant">
+<div class="max-w-7xl mx-auto px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-label-md font-label-md text-[#4A504B] dark:text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#166534] dark:bg-secondary inline-block"></span>
+<span>Zero-retention session: Document parsed locally and ephemeral verification tokens purged upon tab close.</span>
+</div>
+<span class="text-[#4A504B] dark:text-on-surface-variant">Report ID: INS-2025-8841A</span>
+</div>
+</div>
+<!-- Main Audit Document Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-10">
+<!-- Top Audit Header -->
+<section class="bg-white dark:bg-surface-container-low border border-[#E2DFD7] dark:border-outline-variant rounded-xl p-6 sm:p-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left: Document Title, Metadata & Actions -->
+<div class="lg:col-span-8 space-y-6">
+<div class="space-y-3">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant text-label-md font-label-md text-[#4A504B] dark:text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-[#1F6A45] dark:text-primary">description</span>
+<span>alex_rivera_resume_2025.pdf</span>
+<span class="text-[#E2DFD7] dark:text-outline-variant">|</span>
+<span>Audited Oct 24, 2025 · 14:32 UTC</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-[#1A1C19] dark:text-on-surface">Resume Proof Audit Report</h1>
+<p class="font-body-lg text-body-lg text-[#4A504B] dark:text-on-surface-variant max-w-2xl">
+              Forensic verification of external links, public repository signals, and domain email authenticity. Overall evidence is solid with two link/claim discrepancies requiring candidate clarification.
+            </p>
+</div>
+<div class="flex flex-wrap items-center gap-3 pt-1">
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1F6A45] dark:bg-primary-container text-white dark:text-on-primary-container font-label-lg text-label-lg hover:bg-[#185537] dark:hover:bg-secondary-container transition-colors duration-150" id="download-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download report</span>
+</button>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant text-[#1A1C19] dark:text-on-surface font-label-lg text-label-lg hover:bg-[#EAE6DD] dark:hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+<span>Scan another</span>
+</a>
+</div>
+</div>
+<!-- Right: Prominent Proof Score -->
+<div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-6 p-6 rounded-xl bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant">
+<div class="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
+<svg aria-hidden="true" class="w-28 h-28 -rotate-90" viewbox="0 0 100 100">
+<circle class="text-[#E2DFD7] dark:text-surface-container-highest" cx="50" cy="50" fill="none" r="42" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-[#1F6A45] dark:text-primary" cx="50" cy="50" fill="none" r="42" stroke="currentColor" stroke-dasharray="263.89" stroke-dashoffset="73.89" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md text-[#1A1C19] dark:text-on-surface">72<span class="text-body-md text-[#4A504B] dark:text-on-surface-variant">/100</span></span>
+</div>
+</div>
+<div class="space-y-1.5 text-center sm:text-left lg:text-center xl:text-left">
+<div class="font-label-lg text-label-lg text-[#1F6A45] dark:text-primary">Proof Score</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">
+              Moderate-high verifiability. Core identity and primary repositories check out; 1 dead portfolio link and 1 overstated metric.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 1: Verified Links -->
+<section class="space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+<div>
+<h2 class="font-headline-md text-headline-md text-[#1A1C19] dark:text-on-surface">1. Verified Links</h2>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">HTTP status, TLS validity, and destination consistency for all URLs extracted from the document.</p>
+</div>
+<span class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant">4 URLs inspected</span>
+</div>
+<div class="bg-white dark:bg-surface-container-low border border-[#E2DFD7] dark:border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-[#E2DFD7] dark:border-outline-variant bg-[#F5F2EC] dark:bg-surface-container">
+<th class="py-3.5 px-6 font-label-lg text-label-lg text-[#4A504B] dark:text-on-surface-variant">URL</th>
+<th class="py-3.5 px-6 font-label-lg text-label-lg text-[#4A504B] dark:text-on-surface-variant">Status</th>
+<th class="py-3.5 px-6 font-label-lg text-label-lg text-[#4A504B] dark:text-on-surface-variant">Response</th>
+<th class="py-3.5 px-6 font-label-lg text-label-lg text-[#4A504B] dark:text-on-surface-variant">Audit Explanation</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#E2DFD7] dark:divide-outline-variant">
+<tr class="hover:bg-[#F5F2EC] dark:hover:bg-surface-container transition-colors duration-150">
+<td class="py-4 px-6 font-body-md text-body-md text-[#1A1C19] dark:text-on-surface">
+<a class="hover:underline flex items-center gap-1.5" href="#">
+<span>github.com/alexrivera-dev</span>
+<span class="material-symbols-outlined text-[15px] text-[#4A504B] dark:text-on-surface-variant">open_in_new</span>
+</a>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#166534]/10 dark:bg-secondary/10 border border-[#166534]/30 dark:border-secondary/30 text-[#166534] dark:text-secondary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-[#166534] dark:bg-secondary"></span>
+                    Verified
+                  </span>
+</td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-[#4A504B] dark:text-on-surface-variant">142ms</td>
+<td class="py-4 px-6 font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">HTTP 200 OK. Active profile matching candidate name and email domain.</td>
+</tr>
+<tr class="hover:bg-[#F5F2EC] dark:hover:bg-surface-container transition-colors duration-150">
+<td class="py-4 px-6 font-body-md text-body-md text-[#1A1C19] dark:text-on-surface">
+<a class="hover:underline flex items-center gap-1.5" href="#">
+<span>linkedin.com/in/alex-rivera-eng</span>
+<span class="material-symbols-outlined text-[15px] text-[#4A504B] dark:text-on-surface-variant">open_in_new</span>
+</a>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#166534]/10 dark:bg-secondary/10 border border-[#166534]/30 dark:border-secondary/30 text-[#166534] dark:text-secondary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-[#166534] dark:bg-secondary"></span>
+                    Verified
+                  </span>
+</td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-[#4A504B] dark:text-on-surface-variant">218ms</td>
+<td class="py-4 px-6 font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">HTTP 200 OK. Public slug resolves to matching employment timeline.</td>
+</tr>
+<tr class="hover:bg-[#F5F2EC] dark:hover:bg-surface-container transition-colors duration-150">
+<td class="py-4 px-6 font-body-md text-body-md text-[#1A1C19] dark:text-on-surface">
+<a class="hover:underline flex items-center gap-1.5" href="#">
+<span>alexrivera.io/case-study</span>
+<span class="material-symbols-outlined text-[15px] text-[#4A504B] dark:text-on-surface-variant">open_in_new</span>
+</a>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#9A3412]/10 dark:bg-tertiary/10 border border-[#9A3412]/30 dark:border-tertiary/30 text-[#9A3412] dark:text-tertiary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-[#9A3412] dark:bg-tertiary"></span>
+                    Warning
+                  </span>
+</td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-[#4A504B] dark:text-on-surface-variant">684ms</td>
+<td class="py-4 px-6 font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">HTTP 302 redirect to generic parking page; SSL certificate expires in 9 days.</td>
+</tr>
+<tr class="hover:bg-[#F5F2EC] dark:hover:bg-surface-container transition-colors duration-150">
+<td class="py-4 px-6 font-body-md text-body-md text-[#1A1C19] dark:text-on-surface">
+<a class="hover:underline flex items-center gap-1.5" href="#">
+<span>demos.alexrivera.io/ml-pipeline</span>
+<span class="material-symbols-outlined text-[15px] text-[#4A504B] dark:text-on-surface-variant">open_in_new</span>
+</a>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#B91C1C]/10 dark:bg-error/10 border border-[#B91C1C]/30 dark:border-error/30 text-[#B91C1C] dark:text-error font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-[#B91C1C] dark:bg-error"></span>
+                    Dead
+                  </span>
+</td>
+<td class="py-4 px-6 font-label-lg text-label-lg text-[#4A504B] dark:text-on-surface-variant">Timeout</td>
+<td class="py-4 px-6 font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">DNS resolution failed (NXDOMAIN). Subdomain is no longer active.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Section 2: GitHub Signal Analysis -->
+<section class="space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+<div>
+<h2 class="font-headline-md text-headline-md text-[#1A1C19] dark:text-on-surface">2. GitHub Signal Analysis</h2>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">Cross-referencing resume technical claims against public commit history, language distribution, and repository metadata.</p>
+</div>
+<span class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant">4 claims evaluated</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 1: Match -->
+<article class="bg-white dark:bg-surface-container-low border border-[#E2DFD7] dark:border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-start justify-between gap-4">
+<div class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Distributed Task Queue in Go</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#166534]/10 dark:bg-secondary/10 border border-[#166534]/30 dark:border-secondary/30 text-[#166534] dark:text-secondary font-label-md text-label-md flex-shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-[#166534] dark:bg-secondary"></span>
+              Match
+            </span>
+</div>
+<div class="space-y-3 pt-1">
+<div class="p-3.5 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-1">
+<div class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant">Resume Claim</div>
+<p class="font-body-md text-body-md text-[#1A1C19] dark:text-on-surface">“Architected a fault-tolerant distributed task queue in Go handling 10k+ jobs/min with Redis streams.”</p>
+</div>
+<div class="p-3.5 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-1">
+<div class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant">Repository Evidence</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">Repo <span class="text-[#1A1C19] dark:text-on-surface">go-streamq</span> (142 stars): 89% Go, active commits across 14 months, benchmark suite confirms Redis Streams consumer groups.</p>
+</div>
+</div>
+</article>
+<!-- Card 2: Partial Match -->
+<article class="bg-white dark:bg-surface-container-low border border-[#E2DFD7] dark:border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-start justify-between gap-4">
+<div class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Kubernetes Operator &amp; Helm Charts</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#9A3412]/10 dark:bg-tertiary/10 border border-[#9A3412]/30 dark:border-tertiary/30 text-[#9A3412] dark:text-tertiary font-label-md text-label-md flex-shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-[#9A3412] dark:bg-tertiary"></span>
+              Partial Match
+            </span>
+</div>
+<div class="space-y-3 pt-1">
+<div class="p-3.5 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-1">
+<div class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant">Resume Claim</div>
+<p class="font-body-md text-body-md text-[#1A1C19] dark:text-on-surface">“Authored custom Kubernetes operator and production Helm charts for multi-region failover.”</p>
+</div>
+<div class="p-3.5 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-1">
+<div class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant">Repository Evidence</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">Found Helm templates in <span class="text-[#1A1C19] dark:text-on-surface">infra-starter</span>, but no custom controller/operator CRD logic in public repositories.</p>
+</div>
+</div>
+</article>
+<!-- Card 3: Mismatch -->
+<article class="bg-white dark:bg-surface-container-low border border-[#E2DFD7] dark:border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-start justify-between gap-4">
+<div class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Open-Source ML Inference Engine</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#B91C1C]/10 dark:bg-error/10 border border-[#B91C1C]/30 dark:border-error/30 text-[#B91C1C] dark:text-error font-label-md text-label-md flex-shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-[#B91C1C] dark:bg-error"></span>
+              Mismatch
+            </span>
+</div>
+<div class="space-y-3 pt-1">
+<div class="p-3.5 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-1">
+<div class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant">Resume Claim</div>
+<p class="font-body-md text-body-md text-[#1A1C19] dark:text-on-surface">“Core maintainer of open-source Rust ML inference engine with 1,200+ GitHub stars.”</p>
+</div>
+<div class="p-3.5 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-1">
+<div class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant">Repository Evidence</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">Account shows 2 merged documentation PRs to an external Rust repo; not listed as maintainer and no owned Rust inference repo exists.</p>
+</div>
+</div>
+</article>
+<!-- Card 4: Insufficient Evidence -->
+<article class="bg-white dark:bg-surface-container-low border border-[#E2DFD7] dark:border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-start justify-between gap-4">
+<div class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Enterprise SOC2 Audit Pipeline</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EAE6DD] dark:bg-surface-container-high border border-[#E2DFD7] dark:border-outline-variant text-[#4A504B] dark:text-on-surface-variant font-label-md text-label-md flex-shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-[#6B7280] dark:bg-outline"></span>
+              Insufficient Evidence
+            </span>
+</div>
+<div class="space-y-3 pt-1">
+<div class="p-3.5 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-1">
+<div class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant">Resume Claim</div>
+<p class="font-body-md text-body-md text-[#1A1C19] dark:text-on-surface">“Led internal SOC2 Type II compliance automation at FinCore Systems.”</p>
+</div>
+<div class="p-3.5 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-1">
+<div class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant">Repository Evidence</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">Proprietary/private enterprise work cannot be corroborated via public GitHub signals. Requires reference check.</p>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Section 3: Email Checks -->
+<section class="space-y-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-[#1A1C19] dark:text-on-surface">3. Email Checks</h2>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">DNS-level syntax and domain posture verification for <span class="text-[#1A1C19] dark:text-on-surface">alex@alexrivera.io</span>.</p>
+</div>
+<div class="bg-white dark:bg-surface-container-low border border-[#E2DFD7] dark:border-outline-variant rounded-xl p-6 space-y-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-4 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Syntax &amp; RFC 5322</span>
+<span class="material-symbols-outlined text-[18px] text-[#166534] dark:text-secondary">check_circle</span>
+</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">Valid format, no quoted-string anomalies.</p>
+</div>
+<div class="p-4 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">MX Records</span>
+<span class="material-symbols-outlined text-[18px] text-[#166534] dark:text-secondary">check_circle</span>
+</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">2 active MX records (Google Workspace).</p>
+</div>
+<div class="p-4 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">SPF / DMARC</span>
+<span class="material-symbols-outlined text-[18px] text-[#9A3412] dark:text-tertiary">warning</span>
+</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">SPF valid; DMARC policy set to p=none.</p>
+</div>
+<div class="p-4 rounded-lg bg-[#F5F2EC] dark:bg-surface-container border border-[#E2DFD7] dark:border-outline-variant space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Disposable Check</span>
+<span class="material-symbols-outlined text-[18px] text-[#166534] dark:text-secondary">check_circle</span>
+</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">Not a known burner or temporary domain.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-4 rounded-lg bg-[#F2EFE9] dark:bg-surface-container-lowest border border-[#E2DFD7] dark:border-outline-variant">
+<span class="material-symbols-outlined text-[20px] text-[#4A504B] dark:text-on-surface-variant mt-0.5">info</span>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">
+<strong class="text-[#1A1C19] dark:text-on-surface font-medium">Verification Limitation:</strong> Inspecta performs non-intrusive DNS and MX lookups only. No SMTP handshake or test email is sent, meaning individual mailbox existence cannot be guaranteed without direct outreach.
+          </p>
+</div>
+</div>
+</section>
+<!-- Section 4: AI Feedback -->
+<section class="space-y-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-[#1A1C19] dark:text-on-surface">4. AI Feedback</h2>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">Prioritized editorial recommendations to resolve discrepancies and strengthen verifiable proof before distribution.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Critical Fixes -->
+<div class="bg-white dark:bg-surface-container-low border border-[#E2DFD7] dark:border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-center gap-2.5 pb-3 border-b border-[#E2DFD7] dark:border-outline-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-[#B91C1C] dark:bg-error"></span>
+<h3 class="font-headline-sm text-headline-sm text-[#1A1C19] dark:text-on-surface">Critical Fixes</h3>
+</div>
+<ul class="space-y-4">
+<li class="space-y-1">
+<div class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Remove or restore dead ML demo URL</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">
+<span class="text-[#1A1C19] dark:text-on-surface">demos.alexrivera.io/ml-pipeline</span> fails DNS resolution. Replace with a live repository link or archived walkthrough.
+              </p>
+</li>
+<li class="space-y-1">
+<div class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Correct “Core maintainer” wording</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">
+                Public GitHub history reflects 2 documentation PRs rather than maintainer status. Rephrase to “Open-source contributor” to avoid audit flags.
+              </p>
+</li>
+</ul>
+</div>
+<!-- Important Improvements -->
+<div class="bg-white dark:bg-surface-container-low border border-[#E2DFD7] dark:border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-center gap-2.5 pb-3 border-b border-[#E2DFD7] dark:border-outline-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-[#9A3412] dark:bg-tertiary"></span>
+<h3 class="font-headline-sm text-headline-sm text-[#1A1C19] dark:text-on-surface">Important Improvements</h3>
+</div>
+<ul class="space-y-4">
+<li class="space-y-1">
+<div class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Renew SSL &amp; fix case-study redirect</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">
+<span class="text-[#1A1C19] dark:text-on-surface">alexrivera.io/case-study</span> currently redirects to a parked page and its TLS certificate expires in 9 days.
+              </p>
+</li>
+<li class="space-y-1">
+<div class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Clarify Kubernetes operator scope</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">
+                Link directly to the Helm chart repository or note that the custom operator was developed in a private enterprise environment.
+              </p>
+</li>
+</ul>
+</div>
+<!-- Optional Refinements -->
+<div class="bg-white dark:bg-surface-container-low border border-[#E2DFD7] dark:border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-center gap-2.5 pb-3 border-b border-[#E2DFD7] dark:border-outline-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-[#166534] dark:bg-secondary"></span>
+<h3 class="font-headline-sm text-headline-sm text-[#1A1C19] dark:text-on-surface">Optional Refinements</h3>
+</div>
+<ul class="space-y-4">
+<li class="space-y-1">
+<div class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Tighten DMARC policy on custom domain</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">
+                Upgrading <span class="text-[#1A1C19] dark:text-on-surface">alexrivera.io</span> DMARC from <span class="text-[#1A1C19] dark:text-on-surface">p=none</span> to <span class="text-[#1A1C19] dark:text-on-surface">p=quarantine</span> improves sender trust.
+              </p>
+</li>
+<li class="space-y-1">
+<div class="font-label-lg text-label-lg text-[#1A1C19] dark:text-on-surface">Pin flagship Go repository</div>
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">
+                Pinning <span class="text-[#1A1C19] dark:text-on-surface">go-streamq</span> to the top of your GitHub profile makes verification immediate for technical reviewers.
+              </p>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-white dark:bg-surface-container-low border-t border-[#E2DFD7] dark:border-outline-variant mt-12">
+<div class="flex flex-col sm:flex-row justify-between items-center gap-4 w-full max-w-7xl mx-auto px-8 py-6">
+<p class="font-body-md text-body-md text-[#4A504B] dark:text-on-surface-variant">
+        © 2025 Inspecta. Privacy-first resume proof auditor.
+      </p>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+<a class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant hover:text-[#1A1C19] dark:hover:text-on-surface transition-colors duration-150" href="#">How it works</a>
+<a class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant hover:text-[#1A1C19] dark:hover:text-on-surface transition-colors duration-150" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant hover:text-[#1A1C19] dark:hover:text-on-surface transition-colors duration-150" href="#">GitHub</a>
+<a class="font-label-md text-label-md text-[#4A504B] dark:text-on-surface-variant hover:text-[#1A1C19] dark:hover:text-on-surface transition-colors duration-150" href="#">Security</a>
+</nav>
+</div>
+</footer>
+<script>
+    (function () {
+      const html = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const downloadBtn = document.getElementById('download-btn');
+
+      if (toggleBtn && themeIcon) {
+        toggleBtn.addEventListener('click', () => {
+          const isDark = html.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+        });
+      }
+
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', () => {
+          const originalText = downloadBtn.querySelector('span:last-child');
+          if (!originalText) return;
+          const prev = originalText.textContent;
+          originalText.textContent = 'Preparing PDF...';
+          setTimeout(() => {
+            originalText.textContent = prev;
+            window.print();
+          }, 300);
+        });
+      }
+    })();
+  </script>
+</body></html>

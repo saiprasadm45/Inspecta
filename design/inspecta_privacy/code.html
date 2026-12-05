@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Privacy — Inspecta</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#93d5ad",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-container": "#ffd7d8",
+            "on-tertiary-fixed-variant": "#723339",
+            "on-secondary-fixed-variant": "#005231",
+            "error-container": "#93000a",
+            "primary-container": "#2f6f4e",
+            "surface-container-high": "#292a2c",
+            "on-secondary-container": "#8adbaa",
+            "surface-tint": "#93d5ad",
+            "on-primary-fixed": "#002111",
+            "on-tertiary-fixed": "#3a0810",
+            "outline": "#8a938b",
+            "tertiary-fixed": "#ffdada",
+            "primary-fixed-dim": "#93d5ad",
+            "surface-bright": "#38393b",
+            "surface-variant": "#343537",
+            "secondary-container": "#00623b",
+            "surface": "#121315",
+            "secondary-fixed": "#a2f4c1",
+            "surface-container": "#1f2022",
+            "tertiary-container": "#944f54",
+            "inverse-surface": "#e3e2e5",
+            "secondary": "#87d7a7",
+            "on-primary": "#003921",
+            "primary-fixed": "#aef1c8",
+            "on-error": "#690005",
+            "on-tertiary": "#561e24",
+            "error": "#ffb4ab",
+            "on-surface-variant": "#bfc9c0",
+            "tertiary": "#ffb2b6",
+            "tertiary-fixed-dim": "#ffb2b6",
+            "outline-variant": "#404942",
+            "on-background": "#e3e2e5",
+            "surface-container-highest": "#343537",
+            "background": "#121315",
+            "on-primary-container": "#acefc6",
+            "inverse-on-surface": "#303033",
+            "on-secondary-fixed": "#002111",
+            "surface-dim": "#121315",
+            "secondary-fixed-dim": "#87d7a7",
+            "surface-container-lowest": "#0d0e10",
+            "inverse-primary": "#296a49",
+            "on-surface": "#e3e2e5",
+            "on-secondary": "#003920",
+            "on-primary-fixed-variant": "#095133",
+            "surface-container-low": "#1b1c1e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xl": "2rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Manrope"],
+            "label-md": ["Geist"],
+            "label-sm": ["Geist"],
+            "display-lg": ["Manrope"],
+            "display-lg-mobile": ["Manrope"],
+            "label-lg": ["Geist"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.025em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    html:not(.dark) body {
+      background-color: #f8f9fa;
+      color: #111315;
+    }
+    html:not(.dark) .bg-surface {
+      background-color: #f8f9fa !important;
+    }
+    html:not(.dark) .bg-surface-container-low {
+      background-color: #f1f3f5 !important;
+    }
+    html:not(.dark) .bg-surface-container {
+      background-color: #ffffff !important;
+    }
+    html:not(.dark) .bg-surface-container-high {
+      background-color: #e9ecef !important;
+    }
+    html:not(.dark) .bg-surface-container-lowest {
+      background-color: #ffffff !important;
+    }
+    html:not(.dark) .text-on-surface {
+      color: #111315 !important;
+    }
+    html:not(.dark) .text-on-surface-variant {
+      color: #495057 !important;
+    }
+    html:not(.dark) .text-primary {
+      color: #2f6f4e !important;
+    }
+    html:not(.dark) .border-outline-variant {
+      border-color: #dee2e6 !important;
+    }
+    html:not(.dark) .hover\:bg-surface-container-high:hover {
+      background-color: #e9ecef !important;
+    }
+    html:not(.dark) .hover\:text-on-surface:hover {
+      color: #111315 !important;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col transition-colors duration-150">
+<header class="sticky top-0 z-40 w-full bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant transition-colors duration-150">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 text-headline-sm font-headline-sm text-on-surface dark:text-on-surface tracking-tight" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block"></span>
+<span>Inspecta</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+<a class="px-3 py-1.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-150" href="#">How it works</a>
+<a aria-current="page" class="px-3 py-1.5 rounded-lg text-label-lg font-label-lg text-primary dark:text-primary font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-150" href="#">Privacy</a>
+<a class="px-3 py-1.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-150" href="#">GitHub</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Toggle dark or light theme" class="p-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-150" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-[20px]" id="theme-icon">dark_mode</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg hover:bg-secondary-container transition-colors duration-150 cursor-pointer" onclick="openUploadModal()" type="button">
+          Upload Resume
+        </button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20 space-y-20">
+<section class="max-w-3xl space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface-container border border-outline-variant text-primary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>ZERO-RETENTION ARCHITECTURE</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
+        Zero-retention by design. Nothing saved. Ever.
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+        Inspecta is built for hiring teams and compliance-conscious organizations that require forensic resume verification without third-party data exposure. Your candidate documents are parsed locally and purged from memory the moment your session ends.
+      </p>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<button class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg hover:bg-secondary-container transition-colors duration-150 cursor-pointer" onclick="openUploadModal()" type="button">
+          Upload Resume
+        </button>
+<a class="px-5 py-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors duration-150" href="#faq">
+          Read Security FAQ
+        </a>
+</div>
+</section>
+<section aria-labelledby="ephemeral-heading" class="space-y-8">
+<div class="space-y-2">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="ephemeral-heading">
+          Ephemeral In-Memory Processing Model
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Every audit executes inside an isolated, stateless pipeline. No databases, no object storage buckets, and no persistent logs.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant">STEP 01</span>
+<span class="material-symbols-outlined text-on-surface-variant">memory</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Local Browser Parsing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            PDF and DOCX files are decoded directly in your browser's memory. The raw resume file never leaves your machine or touches an external server.
+          </p>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant">STEP 02</span>
+<span class="material-symbols-outlined text-on-surface-variant">dns</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Stateless Verification</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Only extracted public claims—such as portfolio URLs, GitHub handles, and domain MX records—are queried ephemerally to verify authenticity.
+          </p>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant">STEP 03</span>
+<span class="material-symbols-outlined text-on-surface-variant">delete_sweep</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Instant Memory Purge</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Closing the browser tab or starting a new audit immediately garbage-collects all parsed text, claims, and verification results.
+          </p>
+</div>
+</div>
+</section>
+<section aria-labelledby="data-boundary-heading" class="space-y-8">
+<div class="space-y-2">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="data-boundary-heading">
+          Strict Data Boundaries
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          A transparent accounting of what minimal signals are transmitted for verification versus what is strictly prohibited.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<div class="lg:col-span-6 bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
+<div class="flex items-center gap-3 pb-4 border-b border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">What Leaves Your Browser</h3>
+</div>
+<ul class="divide-y divide-outline-variant">
+<li class="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">Public URLs</p>
+<p class="font-body-md text-body-md text-on-surface-variant">HTTP status, TLS certificate validity, and redirect chains for listed websites.</p>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant font-label-md text-label-md text-primary">HEAD / GET</span>
+</li>
+<li class="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">GitHub Handles</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Public profile existence, repository count, and recent commit activity.</p>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant font-label-md text-label-md text-primary">Public API</span>
+</li>
+<li class="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">Domain MX Lookups</p>
+<p class="font-body-md text-body-md text-on-surface-variant">DNS mail exchanger records to confirm candidate email domain deliverability.</p>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant font-label-md text-label-md text-primary">DNS Query</span>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-6 bg-surface-container border border-outline-variant rounded-xl p-6 space-y-6">
+<div class="flex items-center gap-3 pb-4 border-b border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">What Is Never Collected</h3>
+</div>
+<ul class="divide-y divide-outline-variant">
+<li class="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">No User Accounts</p>
+<p class="font-body-md text-body-md text-on-surface-variant">No sign-ups, passwords, OAuth tokens, or user profiles are ever created.</p>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">Zero Auth</span>
+</li>
+<li class="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">No Cookies or Analytics</p>
+<p class="font-body-md text-body-md text-on-surface-variant">No tracking pixels, session cookies, localStorage persistence, or telemetry.</p>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">Zero Tracking</span>
+</li>
+<li class="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">No File Storage</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Resumes, candidate names, and audit reports are never written to disk.</p>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface-variant">Zero Disk</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="faq-heading" class="space-y-8" id="faq">
+<div class="space-y-2">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="faq-heading">
+          Security &amp; Verification FAQ
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Technical answers regarding our zero-retention guarantees and verification methodology.
+        </p>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl divide-y divide-outline-variant">
+<div class="faq-item">
+<button aria-expanded="true" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-surface-container-high transition-colors duration-150 cursor-pointer" type="button">
+<span class="font-label-lg text-label-lg text-on-surface">Can Inspecta recover a resume after I close the tab?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-150 rotate-180">expand_more</span>
+</button>
+<div class="faq-content px-6 pb-5 font-body-md text-body-md text-on-surface-variant">
+            No. Because all document parsing and state management occur exclusively in your browser's volatile memory, closing or refreshing the tab permanently destroys the session data. We have no backend database or backup archive.
+          </div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-surface-container-high transition-colors duration-150 cursor-pointer" type="button">
+<span class="font-label-lg text-label-lg text-on-surface">Why do public URLs and GitHub handles leave the browser?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-150">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-5 font-body-md text-body-md text-on-surface-variant">
+            Browser security policies (CORS) prevent client-side JavaScript from directly inspecting arbitrary third-party websites or DNS MX records. Our stateless verification proxy performs these public-only lookups on your behalf without logging the request or associating it with any candidate identity.
+          </div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-surface-container-high transition-colors duration-150 cursor-pointer" type="button">
+<span class="font-label-lg text-label-lg text-on-surface">Is Inspecta compliant with GDPR, CCPA, and SOC 2 workflows?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-150">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-5 font-body-md text-body-md text-on-surface-variant">
+            Yes. By eliminating server-side PII storage and third-party tracking, Inspecta minimizes data processor liability. Candidate resumes remain under your local control at all times.
+          </div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-surface-container-high transition-colors duration-150 cursor-pointer" type="button">
+<span class="font-label-lg text-label-lg text-on-surface">How can I audit Inspecta's network requests myself?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-150">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-5 font-body-md text-body-md text-on-surface-variant">
+            Open your browser's Developer Tools (Network tab) before uploading a resume. You will observe zero file-upload payloads and only lightweight, stateless verification queries for public URLs, GitHub handles, and domain MX records.
+          </div>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant dark:border-outline-variant transition-colors duration-150">
+<div class="flex flex-col sm:flex-row justify-between items-center gap-4 w-full max-w-7xl mx-auto px-8 py-6">
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant">
+        © 2025 Inspecta. Privacy-first resume proof auditor.
+      </p>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">How it works</a>
+<a aria-current="page" class="font-label-md text-label-md text-primary dark:text-primary font-medium transition-colors duration-150" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">GitHub</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">Security</a>
+</nav>
+</div>
+</footer>
+<div aria-labelledby="modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4" id="upload-modal" role="dialog">
+<div class="bg-surface-container border border-outline-variant rounded-xl max-w-md w-full p-6 space-y-5 shadow-xl">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modal-title">Local Resume Audit</h3>
+<button aria-label="Close modal" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 cursor-pointer" onclick="closeUploadModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Select a PDF or DOCX resume to parse locally in your browser. Nothing is uploaded or saved.
+      </p>
+<label class="flex flex-col items-center justify-center gap-2 border border-dashed border-outline-variant rounded-lg p-8 bg-surface-container-low hover:bg-surface-container-high transition-colors duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-primary text-[28px]">upload_file</span>
+<span class="font-label-lg text-label-lg text-on-surface">Choose file or drag &amp; drop</span>
+<span class="font-label-md text-label-md text-on-surface-variant">PDF, DOCX up to 10MB</span>
+<input accept=".pdf,.docx" class="hidden" onchange="handleFileSelect(this)" type="file"/>
+</label>
+<div class="hidden px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-label-md text-label-md text-primary" id="file-feedback"></div>
+</div>
+</div>
+<script>
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+    });
+
+    document.querySelectorAll('.faq-trigger').forEach(button => {
+      button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        const content = button.nextElementSibling;
+        const icon = button.querySelector('.material-symbols-outlined');
+        button.setAttribute('aria-expanded', String(!expanded));
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+
+    const modal = document.getElementById('upload-modal');
+    const fileFeedback = document.getElementById('file-feedback');
+
+    function openUploadModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUploadModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      fileFeedback.classList.add('hidden');
+    }
+
+    function handleFileSelect(input) {
+      if (input.files && input.files[0]) {
+        fileFeedback.textContent = `Ready to audit locally: ${input.files[0].name}`;
+        fileFeedback.classList.remove('hidden');
+      }
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeUploadModal();
+    });
+  </script>
+</body></html>
