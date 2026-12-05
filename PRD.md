@@ -276,7 +276,7 @@ Env vars (all server-side, `.env.local`, never NEXT_PUBLIC):
 `GEMINI_API_KEY`, `GITHUB_TOKEN`.
 
 ---
-
+Visual direction refined via Stitch mockups on 05 Dec 2026; exported mockups in /design folder are the source of truth for look, PRD governs behavior.
 ## 10. DESIGN SYSTEM (binding — the anti-"AI-generated look" rules)
 
 **Aesthetic direction:** clean editorial/printshop, not startup-gradient.
@@ -310,7 +310,15 @@ like a precision instrument, not a landing-page template.
 - Accessibility: WCAG AA contrast, full keyboard flow (upload → scan →
   report → download), aria-live on streaming results, focus-visible rings,
   semantic landmarks. Print stylesheet strips color-dependence.
-
+  
+**Visual direction finalized via Stitch mockups (in /design folder — source of
+truth for LOOK; PRD governs BEHAVIOR):**
+- Match design/design.md and design/NOTES.md exactly for colors, background
+  treatment, typography, and logo. Do not invent colors or fonts.
+- Verdict colors stay semantic and separate: green = healthy, amber =
+  warning, red = dead, gray = unverified/bot-protected — regardless of
+  the brand palette.
+- Light and dark themes, both verified on every screen.
 ---
 
 ## 11. PERFORMANCE & SEO (binding)
