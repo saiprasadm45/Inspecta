@@ -18,12 +18,19 @@
   output and stop — the human will add the value.
 
 ## Git & commits
-- After completing a task successfully (build/typecheck passes), YOU commit.
-- Infer commit type from the change: feat (new feature), fix (bug fix),
-  refactor (no behavior change), docs (md files), chore (config/deps),
-  test (tests only). Format: "type(scope): short message", e.g.
-  "feat(verifier): bounded concurrency fetch pool".
-- One commit per completed task. Never commit .env.local, node_modules, or fixtures/*.pdf|docx.
+- After completing a task successfully (build/typecheck passes), YOU commit.Write natural, professional Git commit messages that describe the actual code change.
+- Never include internal task IDs, phase numbers, priority labels, or progress references such as P1, P2, P3, P4.5, etc.
+- Do not mention that the change was AI-generated.
+- Use conventional commit format: type(scope): short description.
+- Keep messages concise, meaningful, and human-readable.
+- Examples:
+    feat(types): add core types and Zod schemas
+    feat(extractor): add PDF text extraction
+    fix(verifier): handle request timeouts
+    feat(upload): add document upload screen
+    refactor(scanner): simplify verdict handling
+    docs: update project progress
+- One commit per completed task.
+- Never commit .env.local, node_modules, or fixtures/*.pdf|docx.
 - Never push to main with failing typecheck. If tests fail, fix or report back — don't commit broken code.
-- After committing, run git push. If push fails (auth/network), report and
-  move on — never force-push.
+- After committing, run git push. If push fails (auth/network), report and move on — never force-push.
