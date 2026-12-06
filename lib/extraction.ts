@@ -1,18 +1,22 @@
 import { getDocumentProxy } from "unpdf";
 import {
   EXTRACTION_ERRORS,
-  MAX_EXTRACTED_LINKS,
   MAX_PDF_PAGES,
   PDF_MAGIC_PREFIX,
 } from "@/lib/constants";
 import {
   classifyLink,
-  dedupeExtractedLinks,
   normalizeTarget,
   type ExtractedLink,
 } from "@/lib/linkClassifier";
-import { buildContextSnippet, extractLinksFromText } from "@/lib/urlExtractor";
+import { finalizeExtractedLinks, resolveContextForAnchor } from "@/lib/urlExtractor";
 
+export {
+  DocxExtractionError,
+  extractFromDocx,
+  type DocxErrorCode,
+  type DocxExtractionResult,
+} from "@/lib/docxExtractor";
 export { classifyLink, dedupeExtractedLinks, normalizeTarget, type ExtractedLink } from "@/lib/linkClassifier";
 export { extractLinksFromText, normalizeTextForExtraction } from "@/lib/urlExtractor";
 
@@ -93,17 +97,6 @@ function findAnchorText(items: PdfTextItem[], rect?: number[]): string | undefin
   return joined.length > 0 ? joined : undefined;
 }
 
-function resolveAnnotationContext(pageText: string, anchorText?: string): string | undefined {
-  if (!anchorText) {
-    return undefined;
-  }
-  const idx = pageText.toLowerCase().indexOf(anchorText.toLowerCase());
-  if (idx === -1) {
-    return anchorText;
-  }
-  return buildContextSnippet(pageText, idx, idx + anchorText.length);
-}
-
 function classifyPdfLoadError(error: unknown): PdfExtractionError {
   if (error instanceof PdfExtractionError) {
     return error;
@@ -166,7 +159,7 @@ export async function extractFromPdf(input: Uint8Array | ArrayBuffer): Promise<P
           continue;
         }
         const anchorText = findAnchorText(textItems, rawAnn.rect);
-        const contextText = resolveAnnotationContext(normalizedPageText, anchorText);
+        const contextText = resolveContextForAnchor(normalizedPageText, anchorText);
         annCounter += 1;
         annotationLinks.push({
           id: `annotation-${annCounter}`,
@@ -183,15 +176,13 @@ export async function extractFromPdf(input: Uint8Array | ArrayBuffer): Promise<P
     }
 
     const fullText = pageTexts.join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
-    const regexLinks = extractLinksFromText(fullText, "regex");
-    const deduped = dedupeExtractedLinks([...annotationLinks, ...regexLinks]);
-    const capped = deduped.slice(0, MAX_EXTRACTED_LINKS);
+    const { links, truncatedLinkCount } = finalizeExtractedLinks(annotationLinks, fullText);
 
     return {
       pageCount: pdf.numPages,
       text: fullText,
-      links: capped,
-      truncatedLinkCount: Math.max(0, deduped.length - capped.length),
+      links,
+      truncatedLinkCount,
     };
   } catch (error) {
     throw classifyPdfLoadError(error);

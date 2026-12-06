@@ -4,14 +4,21 @@ export const MAX_EXTRACTED_LINKS = 50;
 export const CONTEXT_WINDOW_CHARS = 320;
 
 export const PDF_MAGIC_PREFIX = "%PDF-";
+export const DOCX_MAGIC_BYTES = [0x50, 0x4b, 0x03, 0x04] as const;
 
 export const EXTRACTION_ERRORS = {
   EMPTY_FILE: "This file appears to be empty — please choose a valid resume.",
   NOT_A_PDF: "This doesn't look like a valid PDF file — try exporting it as a PDF again.",
+  NOT_A_DOCX:
+    "This doesn't look like a valid Word (.docx) file — please upload a .docx or .pdf resume.",
+  RENAMED_PDF_AS_DOCX:
+    "This file looks like a PDF renamed to .docx — please rename it to .pdf and try again.",
   PASSWORD_PROTECTED:
     "This PDF is password-protected — please remove the password and upload it again.",
   CORRUPTED_PDF:
     "We couldn't read this PDF — the file may be corrupted. Try re-exporting it.",
+  CORRUPTED_DOCX:
+    "We couldn't read this Word file — it may be corrupted or password-protected. Try saving it again.",
   TOO_MANY_PAGES:
     "This PDF has more than 5 pages — please upload a resume up to 5 pages.",
 } as const;

@@ -1,5 +1,6 @@
 import {
   CONTEXT_WINDOW_CHARS,
+  MAX_EXTRACTED_LINKS,
   TECH_TOKEN_FALSE_POSITIVES,
 } from "@/lib/constants";
 import {
@@ -131,4 +132,32 @@ export function extractLinksFromText(
   }
 
   return dedupeExtractedLinks(found);
+}
+
+export function resolveContextForAnchor(
+  fullText: string,
+  anchorText?: string,
+): string | undefined {
+  if (!anchorText) {
+    return undefined;
+  }
+  const idx = fullText.toLowerCase().indexOf(anchorText.toLowerCase());
+  if (idx === -1) {
+    return anchorText;
+  }
+  return buildContextSnippet(fullText, idx, idx + anchorText.length);
+}
+
+export function finalizeExtractedLinks(
+  annotationLinks: ExtractedLink[],
+  fullText: string,
+): { links: ExtractedLink[]; truncatedLinkCount: number } {
+  const regexLinks = extractLinksFromText(fullText, "regex");
+  const deduped = dedupeExtractedLinks([...annotationLinks, ...regexLinks]);
+  const capped = deduped.slice(0, MAX_EXTRACTED_LINKS);
+
+  return {
+    links: capped,
+    truncatedLinkCount: Math.max(0, deduped.length - capped.length),
+  };
 }
