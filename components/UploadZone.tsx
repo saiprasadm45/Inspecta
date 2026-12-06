@@ -122,6 +122,8 @@ export function UploadZone({ onExtracted, className }: UploadZoneProps) {
         role="button"
         tabIndex={0}
         aria-label="Upload or drag and drop your resume in DOCX or PDF"
+        aria-describedby={displayError ? "upload-zone-error" : undefined}
+        aria-busy={isSubmitting}
         onClick={() => inputRef.current?.click()}
         onKeyDown={handleZoneKeyDown}
         onDragOver={(event) => {
@@ -158,6 +160,7 @@ export function UploadZone({ onExtracted, className }: UploadZoneProps) {
 
       {displayError ? (
         <div
+          id="upload-zone-error"
           role="alert"
           aria-live="polite"
           className="flex items-center gap-2.5 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-left text-sm text-destructive-text"

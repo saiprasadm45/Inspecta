@@ -7,18 +7,24 @@ export function Footer() {
         <p className="text-center text-sm text-muted-foreground sm:text-left">
           © 2026 Inspecta. Privacy-first resume proof auditor.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-xs text-muted-foreground">
-          <Link href="/#how-it-works" className="hover:text-foreground transition-colors duration-150">
+        <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-xs text-muted-foreground sm:gap-6">
+          <Link
+            href="/how-it-works"
+            className="inline-flex min-h-[44px] items-center px-1 transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover rounded"
+          >
             How it works
           </Link>
-          <Link href="/#privacy" className="hover:text-foreground transition-colors duration-150">
+          <Link
+            href="/privacy"
+            className="inline-flex min-h-[44px] items-center px-1 transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover rounded"
+          >
             Privacy
           </Link>
           <a
             href="https://github.com/saiprasadm45/Inspecta"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground transition-colors duration-150"
+            className="inline-flex min-h-[44px] items-center px-1 transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover rounded"
           >
             GitHub
           </a>

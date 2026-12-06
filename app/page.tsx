@@ -3,12 +3,19 @@ import { Footer } from "@/components/Footer";
 import { LandingSections } from "@/components/LandingSections";
 import { Navbar } from "@/components/Navbar";
 import { UploadWorkspace } from "@/components/UploadWorkspace";
+import { buildSoftwareApplicationJsonLd } from "@/lib/siteConfig";
 
 export default function Home() {
+  const jsonLd = buildSoftwareApplicationJsonLd();
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto w-full max-w-7xl px-4 pb-16 pt-12 sm:px-8 md:pb-24 md:pt-20">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="space-y-6 lg:col-span-6">

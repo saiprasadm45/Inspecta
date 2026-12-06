@@ -20,13 +20,13 @@ export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
 
           <div className="hidden items-center gap-2 md:flex">
             <Link
-              href="/#how-it-works"
+              href="/how-it-works"
               className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
             >
               How it works
             </Link>
             <Link
-              href="/#privacy"
+              href="/privacy"
               className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
             >
               Privacy
@@ -47,7 +47,7 @@ export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
           {showUploadCta ? (
             <Link
               href="/upload"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-4 py-2 font-mono text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-3 py-2 font-mono text-xs font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover sm:px-4 sm:text-sm"
             >
               Upload Resume
             </Link>

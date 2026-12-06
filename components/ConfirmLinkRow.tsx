@@ -52,14 +52,16 @@ export function ConfirmLinkRow({
         included ? "hover:bg-surface-hover" : "opacity-60",
       )}
     >
-      <div className="flex min-w-0 flex-1 items-start gap-3">
-        <input
-          type="checkbox"
-          checked={included}
-          onChange={() => onToggle(link.id)}
-          aria-label={`Include ${link.url}`}
-          className="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border border-border bg-surface accent-primary"
-        />
+      <div className="flex min-w-0 flex-1 items-start gap-2">
+        <label className="flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-surface">
+          <input
+            type="checkbox"
+            checked={included}
+            onChange={() => onToggle(link.id)}
+            aria-label={`Include ${link.url}`}
+            className="h-5 w-5 cursor-pointer rounded border border-border bg-surface accent-primary"
+          />
+        </label>
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <Badge>{LINK_TYPE_LABELS[link.linkType]}</Badge>

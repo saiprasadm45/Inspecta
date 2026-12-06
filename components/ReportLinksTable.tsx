@@ -49,7 +49,53 @@ export function ReportLinksTable({ checks }: { checks: CheckResult[] }) {
       </div>
 
       <div className="overflow-hidden rounded-xl border border-border bg-card">
-        <div className="overflow-x-auto">
+        <ul className="divide-y divide-border md:hidden">
+          {checks.map((check) => {
+            const { label, tone, Icon } = VERDICT_META[check.verdict];
+            const displayUrl = check.url.replace(/^mailto:/i, "");
+            const isWebUrl = /^https?:\/\//i.test(check.url);
+
+            return (
+              <li key={check.id} className="print-break-avoid space-y-2.5 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Badge>{LINK_TYPE_LABELS[check.linkType]}</Badge>
+                  <div className="flex items-center gap-2">
+                    <Badge tone={tone}>
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{label}</span>
+                    </Badge>
+                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                      {check.latencyMs}ms
+                    </span>
+                  </div>
+                </div>
+                <p className="break-all font-mono text-xs text-foreground">
+                  {isWebUrl ? (
+                    <a
+                      href={check.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 hover:underline"
+                    >
+                      <span>{displayUrl}</span>
+                      <ExternalLink className="no-print h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    displayUrl
+                  )}
+                </p>
+                <p className="text-sm text-muted-foreground">{check.reason}</p>
+                {check.finalUrl ? (
+                  <p className="break-all font-mono text-xs text-muted-foreground">
+                    Redirects to: {check.finalUrl}
+                  </p>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-border bg-surface font-mono text-xs text-muted-foreground">
