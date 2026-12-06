@@ -1,5 +1,8 @@
 import { create } from "zustand";
 import type { ExtractedLink } from "@/lib/linkClassifier";
+import type { CheckResult, ScanResult } from "@/lib/types";
+
+export type LiveScanStatus = "idle" | "scanning" | "complete" | "cancelled" | "error";
 
 export type ScanSessionState = {
   fileName: string | null;
@@ -10,6 +13,11 @@ export type ScanSessionState = {
   confirmedLinks: ExtractedLink[];
   truncatedLinkCount: number;
   isConfirmed: boolean;
+  scanStatus: LiveScanStatus;
+  liveChecks: Record<string, CheckResult>;
+  liveScore: number;
+  scanError: string | null;
+  scanResult: ScanResult | null;
   setExtractionResult: (payload: {
     fileName: string;
     fileType: "pdf" | "docx";
@@ -19,6 +27,11 @@ export type ScanSessionState = {
     truncatedLinkCount: number;
   }) => void;
   setConfirmedLinks: (links: ExtractedLink[]) => void;
+  startScanSession: () => void;
+  recordCheckProgress: (result: CheckResult, proofScore: number) => void;
+  completeScan: (scanResult: ScanResult) => void;
+  cancelScan: () => void;
+  failScan: (message: string) => void;
   reopenConfirmation: () => void;
   resetSession: () => void;
 };
@@ -32,6 +45,11 @@ const INITIAL_STATE = {
   confirmedLinks: [] as ExtractedLink[],
   truncatedLinkCount: 0,
   isConfirmed: false,
+  scanStatus: "idle" as LiveScanStatus,
+  liveChecks: {} as Record<string, CheckResult>,
+  liveScore: 0,
+  scanError: null as string | null,
+  scanResult: null as ScanResult | null,
 };
 
 /** Memory-only scan session store (zero cookies, storage, or server persistence). */
@@ -39,6 +57,7 @@ export const useScanStore = create<ScanSessionState>((set) => ({
   ...INITIAL_STATE,
   setExtractionResult: (payload) =>
     set({
+      ...INITIAL_STATE,
       fileName: payload.fileName,
       fileType: payload.fileType,
       pageCount: payload.pageCount ?? null,
@@ -46,13 +65,50 @@ export const useScanStore = create<ScanSessionState>((set) => ({
       extractedLinks: payload.links,
       confirmedLinks: payload.links,
       truncatedLinkCount: payload.truncatedLinkCount,
-      isConfirmed: false,
     }),
   setConfirmedLinks: (links) =>
     set({
       confirmedLinks: links,
       isConfirmed: true,
+      scanStatus: "idle",
+      liveChecks: {},
+      liveScore: 0,
+      scanError: null,
+      scanResult: null,
     }),
-  reopenConfirmation: () => set({ isConfirmed: false }),
+  startScanSession: () =>
+    set({
+      scanStatus: "scanning",
+      liveChecks: {},
+      liveScore: 100,
+      scanError: null,
+      scanResult: null,
+    }),
+  recordCheckProgress: (result, proofScore) =>
+    set((state) => ({
+      liveChecks: { ...state.liveChecks, [result.id]: result },
+      liveScore: proofScore,
+    })),
+  completeScan: (scanResult) =>
+    set({
+      scanStatus: "complete",
+      liveScore: scanResult.proofScore,
+      scanResult,
+      scanError: null,
+    }),
+  cancelScan: () =>
+    set((state) => ({
+      scanStatus: state.scanStatus === "complete" ? "complete" : "cancelled",
+    })),
+  failScan: (message) =>
+    set({
+      scanStatus: "error",
+      scanError: message,
+    }),
+  reopenConfirmation: () =>
+    set({
+      isConfirmed: false,
+      scanStatus: "idle",
+    }),
   resetSession: () => set(INITIAL_STATE),
 }));

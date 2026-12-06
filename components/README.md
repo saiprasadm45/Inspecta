@@ -8,5 +8,12 @@ Prop-driven UI primitives and feature components built on CSS design tokens from
   - Props: `onExtracted(result: ExtractApiResponse)`, `className?`.
 - **`ConfirmLinksList.tsx`**: Editable `"Confirm these links"` checklist (FR-6) displaying embedded vs. fallback-extracted links, inline URL editing (`validateEditableLinkInput`), zero-links empty state (E3), and 50-link truncation note (E16).
   - Props: `fileName`, `links`, `truncatedLinkCount`, `onConfirm(confirmedLinks)`, `onReset()`.
-- **`UploadWorkspace.tsx`**: Coordinates `UploadZone` → `ConfirmLinksList` → confirmed session state via memory-only `useScanStore`.
+- **`UploadWorkspace.tsx`**: Coordinates `UploadZone` → `ConfirmLinksList` → `/scan` navigation via memory-only `useScanStore`.
 - **`ThemeToggle.tsx`**: Accessible light/dark theme toggle button persisting preference to `localStorage` (`inspecta-theme`) with zero cookies and CSS-driven icon state.
+- **`LinkResultRow.tsx`**: Reserved-height verification feed row rendering link type badge, host, latency (`tabular-nums`), verdict badge (`HEALTHY`/`WARNING`/`DEAD`/`BOT_PROTECTED`/`UNVERIFIED` or pending spinner), and one-line reason.
+  - Props: `link: ExtractedLink`, `result?: CheckResult`.
+- **`ProofScoreRing.tsx`**: Animated SVG radial progress ring (`<= 350ms` ease-out) displaying live/final `0–100` Proof Score and check progress.
+  - Props: `score: number`, `completed: number`, `total: number`, `status: LiveScanStatus`.
+- **`ExtractedDocumentPanel.tsx`**: Left-column resume text preview with color-coded inline link highlights and mobile collapsible toggle.
+  - Props: `extractedText: string`, `links: ExtractedLink[]`.
+- **`ScanWorkspace.tsx`**: Split-pane live verification workspace streaming NDJSON check events from `POST /api/scan` with `AbortController` cancel support.
