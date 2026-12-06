@@ -9,6 +9,7 @@ import {
   MAX_REDIRECT_HOPS,
   VERDICT_REASONS,
 } from "@/lib/constants";
+import { checkEmail } from "@/lib/emailCheck";
 import { verifyGitHubRepo } from "@/lib/githubVerifier";
 import { inspectHtmlContent } from "@/lib/htmlInspector";
 import { normalizeTarget, type ExtractedLink } from "@/lib/linkClassifier";
@@ -152,7 +153,7 @@ export async function verifyUrl(
   const cache = deps.cache ?? (deps.fetchFn ? undefined : checkResultCache);
 
   if (link.linkType === "EMAIL" || link.url.toLowerCase().startsWith("mailto:")) {
-    return buildCheckResult(link, 0, "UNVERIFIED", VERDICT_REASONS.INVALID_URL);
+    return checkEmail(link);
   }
 
   const cacheKey = normalizeTarget(link.url)?.dedupKey ?? link.url.toLowerCase();

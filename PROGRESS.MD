@@ -17,9 +17,9 @@ move it from Next to Done, tick the box, and commit.
 - [x] P5a — Verdict state machine + fetch logic with timeout (FR-8 to FR-13) + unit tests
 - [x] P5b — Content inspection of HTML for "200 but broken" (FR-14)
 - [x] P6 — GitHub repo checks: API calls, PAT header, RAM cache (FR-16, FR-18, FR-19)
+- [x] P7 — Email typo check (FR-17) + Proof Score algorithm (FR-27) + unit tests
 
 ## Next (do in this order)
-- [ ] P7 — Email typo check (FR-17) + Proof Score algorithm (FR-27) + unit tests
 - [ ] P8 — Live scan screen with streaming results (screen S2)
 - [ ] P9 — Report card screen + print stylesheet (screen S3, FR-28)
 - [ ] P10 — Gemini summary route + graceful fallback (FR-23 to FR-26)
