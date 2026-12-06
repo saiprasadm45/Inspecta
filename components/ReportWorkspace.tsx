@@ -28,16 +28,22 @@ export function ReportWorkspace() {
   useEffect(() => {
     return () => {
       aiAbortRef.current?.abort();
+      aiAbortRef.current = null;
+      requestedScanIdRef.current = null;
     };
   }, []);
 
   useEffect(() => {
-    if (!scanResult || aiStatus !== "idle" || requestedScanIdRef.current === scanResult.id) {
+    if (
+      !scanResult ||
+      (aiStatus !== "idle" && aiStatus !== "loading") ||
+      requestedScanIdRef.current === scanResult.id ||
+      aiAbortRef.current
+    ) {
       return;
     }
 
     requestedScanIdRef.current = scanResult.id;
-    aiAbortRef.current?.abort();
     const controller = new AbortController();
     aiAbortRef.current = controller;
     setAiLoading();
@@ -69,6 +75,11 @@ export function ReportWorkspace() {
       .catch(() => {
         if (!controller.signal.aborted) {
           setAiSummaryResult(null, AI_UNAVAILABLE_MESSAGE);
+        }
+      })
+      .finally(() => {
+        if (aiAbortRef.current === controller) {
+          aiAbortRef.current = null;
         }
       });
   }, [aiStatus, scanResult, setAiLoading, setAiSummaryResult]);

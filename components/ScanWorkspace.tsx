@@ -64,11 +64,19 @@ export function ScanWorkspace() {
           },
         },
       );
+
+      if (!controller.signal.aborted && useScanStore.getState().scanStatus === "scanning") {
+        failScan("Verification stream ended before completing — please try scanning again.");
+      }
     } catch (error) {
       if (controller.signal.aborted) {
         return;
       }
       failScan(error instanceof Error ? error.message : "Scan failed — please try again.");
+    } finally {
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+      }
     }
   }, [
     completeScan,
@@ -82,7 +90,13 @@ export function ScanWorkspace() {
   ]);
 
   useEffect(() => {
-    if (!startedRef.current && scanStatus === "idle" && fileName && confirmedLinks.length > 0) {
+    if (
+      !startedRef.current &&
+      !abortRef.current &&
+      (scanStatus === "idle" || scanStatus === "scanning") &&
+      fileName &&
+      confirmedLinks.length > 0
+    ) {
       startedRef.current = true;
       void runLiveScan();
     }
@@ -91,11 +105,14 @@ export function ScanWorkspace() {
   useEffect(() => {
     return () => {
       abortRef.current?.abort();
+      abortRef.current = null;
+      startedRef.current = false;
     };
   }, []);
 
   function handleCancel() {
     abortRef.current?.abort();
+    abortRef.current = null;
     cancelScan();
   }
 

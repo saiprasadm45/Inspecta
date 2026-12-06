@@ -11,6 +11,7 @@ export function UploadWorkspace() {
   const router = useRouter();
   const {
     fileName,
+    extractedText,
     extractedLinks,
     truncatedLinkCount,
     setExtractionResult,
@@ -45,6 +46,7 @@ export function UploadWorkspace() {
     >
       <ConfirmLinksList
         fileName={fileName}
+        extractedText={extractedText}
         links={extractedLinks}
         truncatedLinkCount={truncatedLinkCount}
         onConfirm={handleConfirm}

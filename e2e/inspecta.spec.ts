@@ -237,4 +237,78 @@ test.describe("Inspecta end-to-end journeys", () => {
     await page.reload();
     await expect(htmlElement).not.toHaveClass(/dark/);
   });
+
+  test("warns on non-resume PDFs and blocks scan when zero links exist", async ({ page }) => {
+    const emptyInvoicePdf = buildSyntheticPdf([
+      {
+        lines: [
+          { text: "Invoice #9041 - Office Furniture Supply", x: 72, y: 740 },
+          { text: "Subtotal: $420.00 - Paid in full on 2026-11-01.", x: 72, y: 710 },
+        ],
+      },
+    ]);
+
+    const nonResumeWithLinkPdf = buildSyntheticPdf([
+      {
+        lines: [
+          { text: "Municipal Transit Timetable - Route 14 Schedule", x: 72, y: 740 },
+          { text: "Reference: https://example.org/timetable-update", x: 72, y: 710 },
+        ],
+      },
+    ]);
+
+    await page.goto("/upload");
+    const fileInput = page.locator('input[type="file"]');
+
+    await fileInput.setInputFiles({
+      name: "invoice.pdf",
+      mimeType: "application/pdf",
+      buffer: emptyInvoicePdf,
+    });
+    await page.getByRole("button", { name: /continue to review/i }).click();
+    await expect(page.getByText("No links found in invoice.pdf")).toBeVisible();
+    await expect(page.getByText(/does not appear to be a resume/i)).toBeVisible();
+
+    await page.getByRole("button", { name: /try another resume/i }).click();
+
+    await fileInput.setInputFiles({
+      name: "schedule.pdf",
+      mimeType: "application/pdf",
+      buffer: nonResumeWithLinkPdf,
+    });
+    await page.getByRole("button", { name: /continue to review/i }).click();
+    await expect(page.getByRole("heading", { name: "Confirm these links" })).toBeVisible();
+    await expect(page.getByRole("status")).toContainText("doesn't look like a resume");
+  });
+
+  test("live unmocked /api/scan and /api/summary complete cleanly to report", async ({ page }) => {
+    const emailOnlyResumePdf = buildSyntheticPdf([
+      {
+        lines: [
+          { text: "Jordan Kim - Software Engineer Resume", x: 72, y: 740 },
+          { text: "Experience: Built TypeScript web services.", x: 72, y: 710 },
+          { text: "Contact: jordan.kim@example.com", x: 72, y: 680 },
+        ],
+      },
+    ]);
+
+    await page.goto("/upload");
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "jordan-resume.pdf",
+      mimeType: "application/pdf",
+      buffer: emailOnlyResumePdf,
+    });
+
+    await page.getByRole("button", { name: /continue to review/i }).click();
+    await page.getByRole("button", { name: /confirm 1 link/i }).click();
+
+    await expect(page).toHaveURL(/\/scan$/);
+    await expect(page.getByText("Proof Score Ready")).toBeVisible();
+    await expect(page.getByRole("link", { name: "View Report Card" })).toBeVisible();
+
+    await page.getByRole("link", { name: "View Report Card" }).click();
+    await expect(page).toHaveURL(/\/report$/);
+    await expect(page.getByRole("heading", { name: "Resume Proof Audit Report" })).toBeVisible();
+    await expect(page.getByRole("table").getByText("jordan.kim@example.com")).toBeVisible();
+  });
 });

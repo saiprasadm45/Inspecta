@@ -128,9 +128,16 @@ async function fetchWithTransientRetry(
 async function verifyDnsSafe(
   hostname: string,
   dnsLookupFn: DnsLookupFn,
+  timeoutMs: number,
 ): Promise<{ ok: true } | { ok: false; verdict: CheckResult["verdict"]; reason: string }> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const addresses = await dnsLookupFn(hostname);
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        reject(Object.assign(new Error("DNS lookup timed out"), { code: "ETIMEDOUT" }));
+      }, timeoutMs);
+    });
+    const addresses = await Promise.race([dnsLookupFn(hostname), timeoutPromise]);
     if (addresses.some((entry) => isPrivateOrReservedIp(entry.address))) {
       return { ok: false, verdict: "UNVERIFIED", reason: VERDICT_REASONS.SSRF_BLOCKED };
     }
@@ -138,6 +145,10 @@ async function verifyDnsSafe(
   } catch (error) {
     const decision = resolveNetworkErrorVerdict(error);
     return { ok: false, verdict: decision.verdict, reason: decision.reason };
+  } finally {
+    if (timer) {
+      clearTimeout(timer);
+    }
   }
 }
 
@@ -204,7 +215,7 @@ export async function verifyUrl(
   try {
     for (let hop = 0; hop <= MAX_REDIRECT_HOPS; hop++) {
       const currentHostname = new URL(currentUrl).hostname;
-      const dnsCheck = await verifyDnsSafe(currentHostname, dnsLookupFn);
+      const dnsCheck = await verifyDnsSafe(currentHostname, dnsLookupFn, timeoutMs);
       if (!dnsCheck.ok) {
         return buildCheckResult(link, now() - startedAt, dnsCheck.verdict, dnsCheck.reason);
       }

@@ -6,10 +6,12 @@ import { ConfirmLinkRow, type EditableLinkRow } from "@/components/ConfirmLinkRo
 import { Button } from "@/components/ui/button";
 import { UPLOAD_ERRORS } from "@/lib/constants";
 import { classifyLink, type ExtractedLink } from "@/lib/linkClassifier";
+import { assessDocumentRelevance } from "@/lib/resumeRelevance";
 import { validateEditableLinkInput } from "@/lib/uploadValidation";
 
 export type ConfirmLinksListProps = {
   fileName: string;
+  extractedText?: string;
   links: ExtractedLink[];
   truncatedLinkCount: number;
   onConfirm: (confirmedLinks: ExtractedLink[]) => void;
@@ -18,6 +20,7 @@ export type ConfirmLinksListProps = {
 
 export function ConfirmLinksList({
   fileName,
+  extractedText = "",
   links,
   truncatedLinkCount,
   onConfirm,
@@ -36,6 +39,7 @@ export function ConfirmLinksList({
 
   const fuzzyCount = rows.filter((r) => r.link.needsConfirmation).length;
   const selectedRows = rows.filter((r) => r.included);
+  const relevance = assessDocumentRelevance(extractedText, rows.map((r) => r.link));
 
   function toggleRow(id: string) {
     setSubmitError(null);
@@ -118,7 +122,7 @@ export function ConfirmLinksList({
             No links found in {fileName}
           </h2>
           <p className="mx-auto max-w-md text-sm text-muted-foreground">
-            No links found — add project or demo links to your resume and rescan.
+            {relevance.emptyLinksReason}
           </p>
         </div>
         <Button variant="secondary" onClick={onReset}>
@@ -145,6 +149,16 @@ export function ConfirmLinksList({
           <span>Change file</span>
         </Button>
       </div>
+
+      {relevance.nonResumeWarning ? (
+        <div
+          role="status"
+          className="flex items-start gap-2.5 rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-foreground"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
+          <span>{relevance.nonResumeWarning}</span>
+        </div>
+      ) : null}
 
       {truncatedLinkCount > 0 ? (
         <p className="rounded-lg border border-border bg-surface px-4 py-2.5 text-sm text-muted-foreground">
