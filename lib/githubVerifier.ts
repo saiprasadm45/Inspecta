@@ -209,10 +209,19 @@ export async function verifyGitHubRepo(
     }
 
     const repoData = repoParsed.data;
+    if (!/^[a-zA-Z0-9._-]+\/[a-zA-Z0-9._-]+$/.test(repoData.full_name)) {
+      return buildGitHubCheckResult(
+        link,
+        now() - startedAt,
+        "UNVERIFIED",
+        VERDICT_REASONS.GITHUB_API_ERROR,
+      );
+    }
     const requestedSlug = `${owner}/${repo}`.toLowerCase();
     const renamedTo =
       repoData.full_name.toLowerCase() !== requestedSlug ? repoData.full_name : undefined;
-    const canonicalApiBase = `${GITHUB_API_BASE}/repos/${repoData.full_name}`;
+    const [canonOwner, canonRepo] = repoData.full_name.split("/");
+    const canonicalApiBase = `${GITHUB_API_BASE}/repos/${encodeURIComponent(canonOwner)}/${encodeURIComponent(canonRepo)}`;
 
     const [languagesRes, readmeRes, blobRes] = await Promise.all([
       fetchGitHubApi(`${canonicalApiBase}/languages`, fetchFn, headers, timeoutMs).catch(() => null),

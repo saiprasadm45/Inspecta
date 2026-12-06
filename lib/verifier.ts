@@ -96,6 +96,18 @@ function buildCheckResult(
   };
 }
 
+/** Strips resume-specific context before storing URL verdict facts in the shared 10-min RAM cache. */
+function stripResumeContextForCache(result: CheckResult): CheckResult {
+  return {
+    ...result,
+    rawUrl: undefined,
+    extractedFrom: undefined,
+    needsConfirmation: undefined,
+    anchorText: undefined,
+    contextText: undefined,
+  };
+}
+
 async function fetchWithTransientRetry(
   url: string,
   fetchFn: typeof fetch,
@@ -196,7 +208,7 @@ export async function verifyUrl(
       repoResult.verdict === "UNVERIFIED" &&
       (repoResult.httpStatus === 403 || repoResult.httpStatus === 429 || repoResult.httpStatus === undefined);
     if (!isTransientRateLimit || repoResult.httpStatus === 404) {
-      cache?.set(cacheKey, repoResult);
+      cache?.set(cacheKey, stripResumeContextForCache(repoResult));
     }
     return repoResult;
   }
@@ -319,7 +331,7 @@ export async function verifyUrl(
       });
 
       if (decision.verdict !== "UNVERIFIED") {
-        cache?.set(cacheKey, result);
+        cache?.set(cacheKey, stripResumeContextForCache(result));
       }
       return result;
     }

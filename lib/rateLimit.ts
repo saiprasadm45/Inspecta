@@ -18,14 +18,24 @@ export function getClientIp(request: Request): string {
   return realIp || "local";
 }
 
+export function isLoopbackClientIp(ip: string): boolean {
+  return (
+    ip === "local" ||
+    ip === "127.0.0.1" ||
+    ip === "::1" ||
+    ip === "::ffff:127.0.0.1"
+  );
+}
+
 export function checkRateLimit(
   ip: string,
   nowMs: number = Date.now(),
+  maxRequests: number = MAX_SCANS_PER_HOUR,
 ): { allowed: true; remaining: number } | { allowed: false; retryAfterSeconds: number } {
   const cutoff = nowMs - WINDOW_MS;
   const recent = (ipScanTimestamps.get(ip) ?? []).filter((ts) => ts > cutoff);
 
-  if (recent.length >= MAX_SCANS_PER_HOUR) {
+  if (recent.length >= maxRequests) {
     ipScanTimestamps.set(ip, recent);
     const oldest = recent[0] ?? nowMs;
     const retryAfterSeconds = Math.max(1, Math.ceil((oldest + WINDOW_MS - nowMs) / 1000));
@@ -34,7 +44,7 @@ export function checkRateLimit(
 
   recent.push(nowMs);
   ipScanTimestamps.set(ip, recent);
-  return { allowed: true, remaining: MAX_SCANS_PER_HOUR - recent.length };
+  return { allowed: true, remaining: maxRequests - recent.length };
 }
 
 export function resetRateLimitForTests(): void {
