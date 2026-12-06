@@ -1,0 +1,171 @@
+export const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
+export const MAX_PDF_PAGES = 5;
+export const MAX_EXTRACTED_LINKS = 50;
+export const CONTEXT_WINDOW_CHARS = 320;
+
+export const PDF_MAGIC_PREFIX = "%PDF-";
+
+export const EXTRACTION_ERRORS = {
+  EMPTY_FILE: "This file appears to be empty — please choose a valid resume.",
+  NOT_A_PDF: "This doesn't look like a valid PDF file — try exporting it as a PDF again.",
+  PASSWORD_PROTECTED:
+    "This PDF is password-protected — please remove the password and upload it again.",
+  CORRUPTED_PDF:
+    "We couldn't read this PDF — the file may be corrupted. Try re-exporting it.",
+  TOO_MANY_PAGES:
+    "This PDF has more than 5 pages — please upload a resume up to 5 pages.",
+} as const;
+
+export const LINKEDIN_HOSTS = new Set([
+  "linkedin.com",
+  "www.linkedin.com",
+  "lnkd.in",
+]);
+
+export const GITHUB_HOSTS = new Set(["github.com", "www.github.com"]);
+
+export const GITHUB_RESERVED_PATHS = new Set([
+  "about",
+  "account",
+  "collections",
+  "contact",
+  "enterprise",
+  "explore",
+  "features",
+  "issues",
+  "login",
+  "marketplace",
+  "new",
+  "notifications",
+  "orgs",
+  "pricing",
+  "pulls",
+  "search",
+  "security",
+  "settings",
+  "signup",
+  "sponsors",
+  "topics",
+  "trending",
+]);
+
+export const DOCS_HOSTS = new Set([
+  "docs.google.com",
+  "drive.google.com",
+  "notion.so",
+  "www.notion.so",
+  "arxiv.org",
+  "www.arxiv.org",
+  "readthedocs.org",
+  "speakerdeck.com",
+  "www.slideshare.net",
+  "slideshare.net",
+  "npmjs.com",
+  "www.npmjs.com",
+]);
+
+export const DOCS_HOST_SUFFIXES = [
+  ".notion.site",
+  ".gitbook.io",
+  ".readthedocs.io",
+  ".readthedocs.org",
+] as const;
+
+export const OTHER_SOCIAL_HOSTS = new Set([
+  "x.com",
+  "www.x.com",
+  "twitter.com",
+  "www.twitter.com",
+  "leetcode.com",
+  "www.leetcode.com",
+  "codeforces.com",
+  "codechef.com",
+  "www.codechef.com",
+  "hackerrank.com",
+  "www.hackerrank.com",
+  "kaggle.com",
+  "www.kaggle.com",
+  "stackoverflow.com",
+  "medium.com",
+  "www.medium.com",
+  "dev.to",
+  "behance.net",
+  "www.behance.net",
+  "dribbble.com",
+  "www.dribbble.com",
+  "youtube.com",
+  "www.youtube.com",
+  "youtu.be",
+  "instagram.com",
+  "www.instagram.com",
+  "facebook.com",
+  "www.facebook.com",
+  "threads.net",
+  "bsky.app",
+  "t.me",
+  "discord.gg",
+]);
+
+export const DEMO_HOST_SUFFIXES = [
+  ".vercel.app",
+  ".netlify.app",
+  ".herokuapp.com",
+  ".onrender.com",
+  ".railway.app",
+  ".fly.dev",
+  ".pages.dev",
+  ".web.app",
+  ".firebaseapp.com",
+  ".amplifyapp.com",
+  ".azurewebsites.net",
+  ".glitch.me",
+  ".replit.app",
+  ".replit.dev",
+  ".streamlit.app",
+  ".workers.dev",
+  ".surge.sh",
+] as const;
+
+export const DEMO_HOSTS = new Set([
+  "codepen.io",
+  "codesandbox.io",
+  "stackblitz.com",
+  "huggingface.co",
+]);
+
+export const PORTFOLIO_HOSTS = new Set([
+  "read.cv",
+  "bento.me",
+  "linktr.ee",
+  "about.me",
+]);
+
+export const PORTFOLIO_HOST_SUFFIXES = [".carrd.co"] as const;
+
+/** Tech-stack tokens that look like domains (e.g., Next.js, Socket.io) without a scheme. */
+export const TECH_TOKEN_FALSE_POSITIVES = new Set([
+  "next.js",
+  "node.js",
+  "react.js",
+  "vue.js",
+  "nuxt.js",
+  "nest.js",
+  "express.js",
+  "three.js",
+  "chart.js",
+  "d3.js",
+  "p5.js",
+  "alpine.js",
+  "ember.js",
+  "backbone.js",
+  "knockout.js",
+  "anime.js",
+  "prism.js",
+  "reveal.js",
+  "pdf.js",
+  "socket.io",
+  "deno.land",
+]);
+
+export const DEMO_CUE_WORDS = /\b(live|demo|deployed|deployment|preview|app|try\s+it|hosted)\b/i;
+export const PORTFOLIO_CUE_WORDS = /\b(portfolio|website|personal\s+site|homepage|blog)\b/i;

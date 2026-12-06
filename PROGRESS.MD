@@ -9,9 +9,9 @@ move it from Next to Done, tick the box, and commit.
 - [x] P1 — Create lib/types.ts (PRD FR-4, FR-10): LinkType, Verdict enum
       (HEALTHY/WARNING/DEAD/BOT_PROTECTED/UNVERIFIED), ScanResult, CheckResult,
       with Zod schemas.
+- [x] P2 — PDF text extraction + URL regex + cleanup + dedup (FR-2, FR-5)
 
 ## Next (do in this order)
-- [ ] P2 — PDF text extraction + URL regex + cleanup + dedup (FR-2, FR-5)
 - [ ] P3 — DOCX extraction via mammoth (FR-3)
 - [ ] P4 — Upload screen: drop zone, file validation, "confirm links" list (FR-1, FR-6)
 - [ ] P4.5 — Theming system: light/dark tokens, toggle, persists in localStorage
