@@ -2,6 +2,10 @@ export const FETCH_TIMEOUT_MS = 5000;
 export const MAX_FETCH_CONCURRENCY = 6;
 export const MAX_REDIRECT_HOPS = 5;
 export const MAX_HTML_INSPECT_BYTES = 50 * 1024;
+export const CACHE_TTL_MS = 10 * 60 * 1000;
+export const GITHUB_API_BASE = "https://api.github.com";
+export const GITHUB_API_VERSION = "2022-11-28";
+export const GITHUB_USER_AGENT = "Inspecta-Resume-Auditor/1.0";
 
 export const BROWSER_USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -150,4 +154,12 @@ export const VERDICT_REASONS = {
   INVALID_REDIRECT_TARGET: "Redirect pointed to an invalid or unsafe destination",
   SSRF_BLOCKED: "Blocked private or internal network address for security",
   INVALID_URL: "Invalid or unsupported link format",
+  GITHUB_HEALTHY: "Public GitHub repository verified",
+  GITHUB_PRIVATE_OR_DELETED: "Repository not accessible — may be private or deleted",
+  GITHUB_RATE_LIMITED: "GitHub API rate limit reached — could not verify repository right now",
+  GITHUB_ARCHIVED: "Repository is archived (read-only)",
+  GITHUB_NO_README: "Repository loads, but has no README",
+  GITHUB_EMPTY: "Repository appears empty (no code pushed)",
+  GITHUB_BLOB_NOT_FOUND: "Repository exists, but the linked file path returned 404",
+  GITHUB_API_ERROR: "Could not verify repository via GitHub right now",
 } as const;

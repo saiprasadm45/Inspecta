@@ -1,4 +1,5 @@
 import { lookup } from "node:dns/promises";
+import { checkResultCache, type TtlCache } from "@/lib/cache";
 import {
   BROWSER_ACCEPT_HEADER,
   BROWSER_USER_AGENT,
@@ -8,8 +9,9 @@ import {
   MAX_REDIRECT_HOPS,
   VERDICT_REASONS,
 } from "@/lib/constants";
-import type { ExtractedLink } from "@/lib/linkClassifier";
+import { verifyGitHubRepo } from "@/lib/githubVerifier";
 import { inspectHtmlContent } from "@/lib/htmlInspector";
+import { normalizeTarget, type ExtractedLink } from "@/lib/linkClassifier";
 import { isPrivateOrReservedIp, validateFetchTargetUrl } from "@/lib/ssrf";
 import type { CheckResult } from "@/lib/types";
 import {
@@ -28,6 +30,8 @@ export type VerifierDeps = {
   dnsLookupFn?: DnsLookupFn;
   timeoutMs?: number;
   inspectBody?: BodyInspector;
+  cache?: TtlCache<CheckResult>;
+  githubToken?: string;
   nowFn?: () => number;
 };
 
@@ -145,9 +149,42 @@ export async function verifyUrl(
   const fetchFn = deps.fetchFn ?? fetch;
   const dnsLookupFn = deps.dnsLookupFn ?? defaultDnsLookup;
   const timeoutMs = deps.timeoutMs ?? FETCH_TIMEOUT_MS;
+  const cache = deps.cache ?? (deps.fetchFn ? undefined : checkResultCache);
 
   if (link.linkType === "EMAIL" || link.url.toLowerCase().startsWith("mailto:")) {
     return buildCheckResult(link, 0, "UNVERIFIED", VERDICT_REASONS.INVALID_URL);
+  }
+
+  const cacheKey = normalizeTarget(link.url)?.dedupKey ?? link.url.toLowerCase();
+  const cached = cache?.get(cacheKey);
+  if (cached) {
+    return {
+      ...cached,
+      id: link.id,
+      rawUrl: link.rawUrl,
+      extractedFrom: link.extractedFrom,
+      needsConfirmation: link.needsConfirmation,
+      anchorText: link.anchorText,
+      contextText: link.contextText,
+      cached: true,
+      latencyMs: 0,
+    };
+  }
+
+  if (link.linkType === "GITHUB_REPO") {
+    const repoResult = await verifyGitHubRepo(link, {
+      fetchFn,
+      githubToken: deps.githubToken,
+      timeoutMs,
+      nowFn: now,
+    });
+    const isTransientRateLimit =
+      repoResult.verdict === "UNVERIFIED" &&
+      (repoResult.httpStatus === 403 || repoResult.httpStatus === 429 || repoResult.httpStatus === undefined);
+    if (!isTransientRateLimit || repoResult.httpStatus === 404) {
+      cache?.set(cacheKey, repoResult);
+    }
+    return repoResult;
   }
 
   const initialValidation = validateFetchTargetUrl(link.url);
@@ -258,7 +295,7 @@ export async function verifyUrl(
           deps.inspectBody ?? ((html) => inspectHtmlContent(html, link.linkType)),
       });
 
-      return buildCheckResult(link, now() - startedAt, decision.verdict, decision.reason, {
+      const result = buildCheckResult(link, now() - startedAt, decision.verdict, decision.reason, {
         httpStatus: status >= 100 && status <= 999 ? status : undefined,
         finalUrl: currentUrl !== link.url ? currentUrl : undefined,
         htmlSnippet:
@@ -266,6 +303,11 @@ export async function verifyUrl(
             ? bodySnippet.slice(0, 2000)
             : undefined,
       });
+
+      if (decision.verdict !== "UNVERIFIED") {
+        cache?.set(cacheKey, result);
+      }
+      return result;
     }
 
     return buildCheckResult(
