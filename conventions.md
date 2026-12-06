@@ -20,5 +20,5 @@
 - English error messages written for a non-technical job seeker. No dev jargon in UI.
 
 ## Git
-- Commit after every green task. Format: `feat(P5a): verdict state machine` / `fix: ...` / `docs: ...`
+- Commit after every successfully completed task (typecheck and relevant tests pass). Use conventional commit format: type(scope): short description. Choose the commit type based on the actual changes: feat for new features, fix for bug fixes, refactor for code improvements without behavior changes, docs for documentation, test for tests, chore for maintenance/configuration, and perf for performance improvements. Use a meaningful scope when appropriate. Keep messages concise, natural, and descriptive. Never include task IDs, phase numbers, priority labels, or progress references (P0, P1, P2, P3, etc.) in commit messages.
 - Never commit .env.local, node_modules, or real resumes.
