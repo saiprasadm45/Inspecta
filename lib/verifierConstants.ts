@@ -40,6 +40,34 @@ export const BOT_CHALLENGE_BODY_MARKERS = [
   "access denied",
 ] as const;
 
+export const BROKEN_HTML_MARKERS = [
+  "application error",
+  "client-side exception",
+  "internal server error",
+  "this page could not be found",
+  "error: unexpected",
+  "there's nothing here, yet",
+] as const;
+
+export const PAUSED_APP_MARKERS = [
+  "deployment_paused",
+  "this deployment is temporarily paused",
+  "deployment has been paused",
+  "spending paused",
+  "spending limit reached",
+  "project is paused",
+  "app has been paused",
+  "this app is currently sleeping",
+  "application is sleeping",
+  "service suspended",
+  "deployment disabled",
+] as const;
+
+export const LOGIN_WALL_INPUT_RE = /<input\b[^>]*\btype\s*=\s*(?:"password"|'password'|password\b)[^>]*>/i;
+export const LOGIN_WALL_TEXT_RE = /\b(log\s*in|sign\s*in|password|authenticate|sso)\b/i;
+export const EMPTY_ROOT_DIV_RE =
+  /<div\b[^>]*\bid\s*=\s*(?:"(?:__next|root|app)"|'(?:__next|root|app)'|(?:__next|root|app)\b)[^>]*>\s*<\/div>/i;
+
 export const DEAD_NETWORK_ERROR_CODES = new Set([
   "ENOTFOUND",
   "EAI_NONAME",
@@ -100,6 +128,10 @@ export const BLOCKED_HOSTNAME_SUFFIXES = [
 
 export const VERDICT_REASONS = {
   HEALTHY: "Page loads cleanly",
+  BROKEN_200: "Loads but looks broken to a visitor",
+  EMPTY_SHELL: "Loads as a blank page shell — app may have failed to render",
+  PAUSED_APP: "Loads but hosting appears paused or sleeping",
+  LOGIN_WALL: "Requires login — recruiters may bounce",
   NOT_FOUND_404: "Page not found (HTTP 404) — link looks broken",
   GONE_410: "Page permanently removed (HTTP 410)",
   BOT_PROTECTED: "Bot-protected — recruiter can open this fine; we can't",

@@ -9,6 +9,7 @@ import {
   VERDICT_REASONS,
 } from "@/lib/constants";
 import type { ExtractedLink } from "@/lib/linkClassifier";
+import { inspectHtmlContent } from "@/lib/htmlInspector";
 import { isPrivateOrReservedIp, validateFetchTargetUrl } from "@/lib/ssrf";
 import type { CheckResult } from "@/lib/types";
 import {
@@ -253,7 +254,8 @@ export async function verifyUrl(
         status,
         headers: response.headers,
         bodySnippet,
-        inspectBody: deps.inspectBody,
+        inspectBody:
+          deps.inspectBody ?? ((html) => inspectHtmlContent(html, link.linkType)),
       });
 
       return buildCheckResult(link, now() - startedAt, decision.verdict, decision.reason, {

@@ -15,9 +15,9 @@ move it from Next to Done, tick the box, and commit.
 - [x] P4.5 — Theming system: light/dark tokens, toggle, persists in localStorage
       (memory only, no cookie), both themes verified on every screen
 - [x] P5a — Verdict state machine + fetch logic with timeout (FR-8 to FR-13) + unit tests
+- [x] P5b — Content inspection of HTML for "200 but broken" (FR-14)
 
 ## Next (do in this order)
-- [ ] P5b — Content inspection of HTML for "200 but broken" (FR-14)
 - [ ] P6 — GitHub repo checks: API calls, PAT header, RAM cache (FR-16, FR-18, FR-19)
 - [ ] P7 — Email typo check (FR-17) + Proof Score algorithm (FR-27) + unit tests
 - [ ] P8 — Live scan screen with streaming results (screen S2)
