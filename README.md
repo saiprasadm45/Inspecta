@@ -4,7 +4,7 @@
 
 **Your resume makes claims. Inspecta checks the proof — with zero database.**
 
-A privacy-first, zero-retention resume proof auditor that extracts links in RAM, verifies live deployments, inspects GitHub repositories against claimed stacks, and streams a recruiter-grade audit report.
+A privacy-first, zero-retention resume proof auditor that extracts links, verifies live deployments, inspects GitHub repositories against claimed stacks, and streams a recruiter-grade audit report.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -15,7 +15,7 @@ A privacy-first, zero-retention resume proof auditor that extracts links in RAM,
 
 <br />
 
-![Inspecta — Zero-Database Resume Proof Auditor](docs/hero-preview.jpg)
+![Inspecta — Zero-Database Resume Proof Auditor](public/hero-preview.jpg)
 
 </div>
 
@@ -187,17 +187,5 @@ app/
 components/                # UI primitives, HeroLanding, UploadWorkspace, ScanWorkspace, ReportWorkspace
 lib/                       # Extraction, SSRF guard, verdict state machine, claim matcher, Proof Score, streaming
 e2e/                       # Playwright Chromium end-to-end specs
-docs/                      # Documentation media assets
 ```
 
----
-
-## Future Implementation Roadmap (v2)
-
-Planned enhancements tracked in [v2.md](v2.md) (intentionally out of v1 scope):
-
-- **Base64 shareable report links:** Stateless, client-encoded report snapshots shareable via URL fragment without server storage.
-- **Weekly re-checks / cron:** Optional scheduled monitoring for portfolio and demo link uptime regressions.
-- **Portfolio deep-crawl:** Multi-page sub-route crawling beyond the root portfolio landing page.
-- **Verified badge embed:** Embeddable Proof Score status badges for portfolios and GitHub profile READMEs.
-- **Image (OCR) resumes:** Optical character recognition support for scanned image-only PDFs and screenshots (v1 intentionally restricts input to text-selectable `.pdf` and `.docx`).
