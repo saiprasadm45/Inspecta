@@ -86,10 +86,13 @@ export function ScanWorkspace() {
       startedRef.current = true;
       void runLiveScan();
     }
+  }, [confirmedLinks.length, fileName, runLiveScan, scanStatus]);
+
+  useEffect(() => {
     return () => {
       abortRef.current?.abort();
     };
-  }, [confirmedLinks.length, fileName, runLiveScan, scanStatus]);
+  }, []);
 
   function handleCancel() {
     abortRef.current?.abort();

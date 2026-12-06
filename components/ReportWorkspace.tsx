@@ -23,6 +23,13 @@ const SummaryApiClientSchema = z.object({
 export function ReportWorkspace() {
   const { scanResult, aiStatus, setAiLoading, setAiSummaryResult, resetSession } = useScanStore();
   const requestedScanIdRef = useRef<string | null>(null);
+  const aiAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      aiAbortRef.current?.abort();
+    };
+  }, []);
 
   useEffect(() => {
     if (!scanResult || aiStatus !== "idle" || requestedScanIdRef.current === scanResult.id) {
@@ -30,7 +37,9 @@ export function ReportWorkspace() {
     }
 
     requestedScanIdRef.current = scanResult.id;
+    aiAbortRef.current?.abort();
     const controller = new AbortController();
+    aiAbortRef.current = controller;
     setAiLoading();
 
     fetch("/api/summary", {
@@ -62,8 +71,6 @@ export function ReportWorkspace() {
           setAiSummaryResult(null, AI_UNAVAILABLE_MESSAGE);
         }
       });
-
-    return () => controller.abort();
   }, [aiStatus, scanResult, setAiLoading, setAiSummaryResult]);
 
   if (!scanResult) {

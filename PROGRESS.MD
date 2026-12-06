@@ -23,9 +23,10 @@ move it from Next to Done, tick the box, and commit.
 - [x] P10 — Gemini summary route + graceful fallback (FR-23 to FR-26)
 - [x] P11 — Claim-vs-repo matcher (FR-21, FR-22)
 - [x] P12 — Responsive + accessibility + SEO polish
+- [x] P13 — Playwright e2e tests + final QA
 
 ## Next (do in this order)
-- [ ] P13 — Playwright e2e tests + final QA
+_All planned tasks are complete._
 
 ## Rules
 - Only ONE task per AI session.
