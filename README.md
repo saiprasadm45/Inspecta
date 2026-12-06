@@ -187,5 +187,47 @@ app/
 components/                # UI primitives, HeroLanding, UploadWorkspace, ScanWorkspace, ReportWorkspace
 lib/                       # Extraction, SSRF guard, verdict state machine, claim matcher, Proof Score, streaming
 e2e/                       # Playwright Chromium end-to-end specs
+docs/                      # Documentation media assets
 ```
+
+---
+
+## Future Implementation Roadmap (v2)
+
+Planned enhancements tracked in [v2.md](v2.md) (intentionally out of v1 scope):
+
+- **Base64 shareable report links:** Stateless, client-encoded report snapshots shareable via URL fragment without server storage.
+- **Weekly re-checks / cron:** Optional scheduled monitoring for portfolio and demo link uptime regressions.
+- **Portfolio deep-crawl:** Multi-page sub-route crawling beyond the root portfolio landing page.
+- **Verified badge embed:** Embeddable Proof Score status badges for portfolios and GitHub profile READMEs.
+- **Image (OCR) resumes:** Optical character recognition support for scanned image-only PDFs and screenshots (v1 intentionally restricts input to text-selectable `.pdf` and `.docx`).
+
+---
+
+## Contributing
+
+Contributions, bug reports, and feature ideas are warmly welcome! Whether it's improving URL extraction edge cases, refining verdict heuristics, or helping build items from the v2 roadmap:
+
+1. Fork the repository and create a feature branch (`git checkout -b feat/your-improvement`).
+2. Keep changes scoped, preserve zero-retention privacy guarantees, and add tests where appropriate.
+3. Run the verification suite before opening a PR:
+   ```bash
+   npx tsc --noEmit && npm run lint && npm test && npm run test:e2e
+   ```
+4. Open a Pull Request describing the motivation and behavior change.
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for full details.
+
+---
+
+<div align="center">
+
+**Thank you for checking out Inspecta.**  
+If Inspecta helped catch a broken link before your next application, consider giving the repo a star or opening a PR!
+
+</div>
 
