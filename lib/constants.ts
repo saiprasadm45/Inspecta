@@ -1,3 +1,6 @@
+export const THEME_STORAGE_KEY = "inspecta-theme";
+export const DEFAULT_THEME = "dark" as const;
+
 export const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
 export const MAX_PDF_PAGES = 5;
 export const MAX_EXTRACTED_LINKS = 50;

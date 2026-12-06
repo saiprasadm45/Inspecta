@@ -1,6 +1,8 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light;
   --background: #f7f5f0;
   --surface: #efece4;
   --card: #ffffff;
@@ -17,9 +19,11 @@
   --destructive: #dc2626;
   --destructive-text: #b91c1c;
   --unverified: #71717a;
+  --shadow-popover: 0 8px 24px rgba(17, 19, 21, 0.08);
 }
 
 html.dark {
+  color-scheme: dark;
   --background: #0b0c0e;
   --surface: #111315;
   --card: #16181d;
@@ -36,6 +40,7 @@ html.dark {
   --destructive: #dc2626;
   --destructive-text: #ffb4ab;
   --unverified: #71717a;
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 @theme inline {

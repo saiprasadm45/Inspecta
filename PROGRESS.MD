@@ -12,10 +12,10 @@ move it from Next to Done, tick the box, and commit.
 - [x] P2 — PDF text extraction + URL regex + cleanup + dedup (FR-2, FR-5)
 - [x] P3 — DOCX extraction via mammoth (FR-3)
 - [x] P4 — Upload screen: drop zone, file validation, "confirm links" list (FR-1, FR-6)
+- [x] P4.5 — Theming system: light/dark tokens, toggle, persists in localStorage
+      (memory only, no cookie), both themes verified on every screen
 
 ## Next (do in this order)
-- [ ] P4.5 — Theming system: light/dark tokens, toggle, persists in localStorage
-      (memory only, no cookie), both themes verified on every screen
 - [ ] P5a — Verdict state machine + fetch logic with timeout (FR-8 to FR-13) + unit tests
 - [ ] P5b — Content inspection of HTML for "200 but broken" (FR-14)
 - [ ] P6 — GitHub repo checks: API calls, PAT header, RAM cache (FR-16, FR-18, FR-19)
