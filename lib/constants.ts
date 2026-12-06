@@ -196,3 +196,5 @@ export const TECH_TOKEN_FALSE_POSITIVES = new Set([
 
 export const DEMO_CUE_WORDS = /\b(live|demo|deployed|deployment|preview|app|try\s+it|hosted)\b/i;
 export const PORTFOLIO_CUE_WORDS = /\b(portfolio|website|personal\s+site|homepage|blog)\b/i;
+
+export * from "@/lib/verifierConstants";

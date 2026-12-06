@@ -1,0 +1,121 @@
+export const FETCH_TIMEOUT_MS = 5000;
+export const MAX_FETCH_CONCURRENCY = 6;
+export const MAX_REDIRECT_HOPS = 5;
+export const MAX_HTML_INSPECT_BYTES = 50 * 1024;
+
+export const BROWSER_USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+export const BROWSER_ACCEPT_HEADER =
+  "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
+
+export const BOT_CHALLENGE_SERVER_MARKERS = [
+  "cloudflare",
+  "akamai",
+  "datadome",
+  "perimeterx",
+  "imperva",
+  "incapsula",
+  "sucuri",
+] as const;
+
+export const BOT_CHALLENGE_HEADER_NAMES = [
+  "cf-ray",
+  "cf-mitigated",
+  "x-datadome",
+  "x-px-vid",
+  "x-iinfo",
+  "x-sucuri-id",
+] as const;
+
+export const BOT_CHALLENGE_BODY_MARKERS = [
+  "just a moment...",
+  "attention required! | cloudflare",
+  "cf-browser-verification",
+  "cf-challenge",
+  "verify you are human",
+  "enable javascript and cookies to continue",
+  "datadome",
+  "perimeterx",
+  "access denied",
+] as const;
+
+export const DEAD_NETWORK_ERROR_CODES = new Set([
+  "ENOTFOUND",
+  "EAI_NONAME",
+  "ERR_NAME_NOT_RESOLVED",
+  "ECONNREFUSED",
+  "CERT_HAS_EXPIRED",
+  "CERT_NOT_YET_VALID",
+  "ERR_TLS_CERT_ALTNAME_INVALID",
+  "DEPTH_ZERO_SELF_SIGNED_CERT",
+  "SELF_SIGNED_CERT_IN_CHAIN",
+  "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+  "ERR_CERT_AUTHORITY_INVALID",
+  "ERR_SSL_WRONG_VERSION_NUMBER",
+]);
+
+export const TLS_ERROR_CODES = new Set([
+  "CERT_HAS_EXPIRED",
+  "CERT_NOT_YET_VALID",
+  "ERR_TLS_CERT_ALTNAME_INVALID",
+  "DEPTH_ZERO_SELF_SIGNED_CERT",
+  "SELF_SIGNED_CERT_IN_CHAIN",
+  "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+  "ERR_CERT_AUTHORITY_INVALID",
+  "ERR_SSL_WRONG_VERSION_NUMBER",
+]);
+
+export const TRANSIENT_NETWORK_ERROR_CODES = new Set([
+  "ECONNRESET",
+  "EPIPE",
+  "EAI_AGAIN",
+  "ENETUNREACH",
+  "EHOSTUNREACH",
+  "UND_ERR_SOCKET",
+  "UND_ERR_CONNECT",
+]);
+
+export const TIMEOUT_ERROR_CODES = new Set([
+  "ETIMEDOUT",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_HEADERS_TIMEOUT",
+  "UND_ERR_BODY_TIMEOUT",
+]);
+
+export const BLOCKED_HOSTNAMES = new Set([
+  "localhost",
+  "localhost.localdomain",
+  "metadata.google.internal",
+  "metadata",
+  "0.0.0.0",
+]);
+
+export const BLOCKED_HOSTNAME_SUFFIXES = [
+  ".localhost",
+  ".local",
+  ".internal",
+  ".localhost.localdomain",
+] as const;
+
+export const VERDICT_REASONS = {
+  HEALTHY: "Page loads cleanly",
+  NOT_FOUND_404: "Page not found (HTTP 404) — link looks broken",
+  GONE_410: "Page permanently removed (HTTP 410)",
+  BOT_PROTECTED: "Bot-protected — recruiter can open this fine; we can't",
+  RATE_LIMITED: "Bot-protected (rate limited) — recruiter can open this fine; we can't",
+  FORBIDDEN_AMBIGUOUS: "Access restricted (HTTP 403) — site blocked automated checking",
+  AUTH_REQUIRED: "Requires login (HTTP 401) — automated checker cannot view content",
+  SERVER_ERROR: "Site returned a server error (5xx) — may be temporarily down",
+  AMBIGUOUS_STATUS: "Unexpected response — could not confirm page status",
+  TIMEOUT: "Timed out after 5 seconds — site was too slow to respond",
+  DNS_FAILED: "Domain could not be resolved — check for a typo or expired domain",
+  CONNECTION_REFUSED: "Connection refused — nothing is responding at this address",
+  TLS_INVALID: "Security certificate is invalid or expired",
+  NETWORK_UNVERIFIED: "Could not reach site due to a temporary network error",
+  REDIRECT_LIMIT: "Too many redirects (exceeded 5 hops) — could not reach destination",
+  REDIRECT_LOOP: "Redirect loop detected — link could not resolve",
+  INVALID_REDIRECT_TARGET: "Redirect pointed to an invalid or unsafe destination",
+  SSRF_BLOCKED: "Blocked private or internal network address for security",
+  INVALID_URL: "Invalid or unsupported link format",
+} as const;
