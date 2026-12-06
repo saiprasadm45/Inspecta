@@ -157,6 +157,56 @@ export async function mockScanAndSummaryRoutes(
   });
 
   await page.route("**/api/summary", async (route) => {
+    const accept = route.request().headers()["accept"] ?? "";
+    if (accept.includes("application/x-ndjson")) {
+      if (options.summaryResponse.aiSummary) {
+        const ai = options.summaryResponse.aiSummary;
+        const halfLen = Math.max(4, Math.floor(ai.summary_en.length / 2));
+        const ndjson = [
+          {
+            type: "chunk",
+            partial: {
+              overall_tone: ai.overall_tone,
+              summary_en: ai.summary_en.slice(0, halfLen),
+            },
+          },
+          {
+            type: "chunk",
+            partial: {
+              overall_tone: ai.overall_tone,
+              summary_en: ai.summary_en,
+              recruiter_view: ai.recruiter_view,
+            },
+          },
+          {
+            type: "done",
+            aiSummary: ai,
+          },
+        ]
+          .map((evt) => JSON.stringify(evt))
+          .join("\n");
+
+        await route.fulfill({
+          status: 200,
+          contentType: "application/x-ndjson",
+          body: `${ndjson}\n`,
+        });
+        return;
+      }
+
+      await route.fulfill({
+        status: 200,
+        contentType: "application/x-ndjson",
+        body: `${JSON.stringify({
+          type: "unavailable",
+          aiUnavailableReason:
+            options.summaryResponse.aiUnavailableReason ??
+            "AI summary unavailable right now — your checks are still 100% valid.",
+        })}\n`,
+      });
+      return;
+    }
+
     await route.fulfill({
       status: 200,
       contentType: "application/json",

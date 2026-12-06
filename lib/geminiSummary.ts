@@ -109,6 +109,26 @@ export function parseGeminiSummaryText(rawText: string): AiSummary | null {
   }
 }
 
+export function buildSummaryPrompt(input: AiSummaryRequest, retryHint = false): string {
+  const structuredJson = buildBoundedSummaryPayload(input);
+  const lines = [
+    "You are a technical recruiter reviewing deterministic link-verification facts for a candidate resume.",
+    "Never invent verdicts or accuse the candidate of lying; summarize only the provided facts.",
+    "Return strictly valid JSON with keys:",
+    '- "summary_en": concise 2-3 sentence assessment in plain English.',
+    '- "recruiter_view": 1-2 sentences on how a recruiter experiences these links/projects.',
+    '- "prioritized_fixes": array of at most 5 concrete action items ordered by impact.',
+    '- "overall_tone": short label (e.g. "Strong", "Needs Polish", "At Risk").',
+    `Verification JSON:\n${structuredJson}`,
+  ];
+  if (retryHint) {
+    lines.push(
+      "CRITICAL: Previous output did not match the JSON schema. Output ONLY raw JSON matching the exact 4 keys.",
+    );
+  }
+  return lines.join("\n");
+}
+
 async function callGeminiOnce(params: {
   promptText: string;
   apiKey: string;
@@ -127,7 +147,8 @@ async function callGeminiOnce(params: {
       generationConfig: {
         responseMimeType: "application/json",
         temperature: 0.2,
-        maxOutputTokens: 700,
+        maxOutputTokens: 2048,
+        thinkingConfig: { thinkingBudget: 0 },
       },
     }),
     signal: AbortSignal.timeout(params.timeoutMs),
@@ -158,18 +179,6 @@ export async function generateAiSummary(
   const fetchFn = deps.fetchFn ?? fetch;
   const totalBudgetMs = deps.timeoutMs ?? GEMINI_TIMEOUT_MS;
   const deadline = Date.now() + totalBudgetMs;
-  const structuredJson = buildBoundedSummaryPayload(input);
-
-  const basePrompt = [
-    "You are a technical recruiter reviewing deterministic link-verification facts for a candidate resume.",
-    "Never invent verdicts or accuse the candidate of lying; summarize only the provided facts.",
-    "Return strictly valid JSON with keys:",
-    '- "summary_en": concise 2-3 sentence assessment in plain English.',
-    '- "recruiter_view": 1-2 sentences on how a recruiter experiences these links/projects.',
-    '- "prioritized_fixes": array of at most 5 concrete action items ordered by impact.',
-    '- "overall_tone": short label (e.g. "Strong", "Needs Polish", "At Risk").',
-    `Verification JSON:\n${structuredJson}`,
-  ].join("\n");
 
   for (let attempt = 0; attempt < 2; attempt++) {
     const remainingMs = deadline - Date.now();
@@ -177,10 +186,7 @@ export async function generateAiSummary(
       break;
     }
 
-    const promptText =
-      attempt === 0
-        ? basePrompt
-        : `${basePrompt}\nCRITICAL: Previous output did not match the JSON schema. Output ONLY raw JSON matching the exact 4 keys.`;
+    const promptText = buildSummaryPrompt(input, attempt > 0);
 
     try {
       const summary = await callGeminiOnce({

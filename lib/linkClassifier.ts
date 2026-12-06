@@ -36,7 +36,7 @@ export type NormalizedTarget = {
 const EMAIL_EXACT_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 export function stripTrailingPunctuation(raw: string): string {
-  let value = raw.trim();
+  let value = raw.replace(/[\u200B-\u200D\uFEFF\u00AD]/g, "").trim();
   while (value.length > 0) {
     const last = value[value.length - 1];
     if (",.;:!?'\">]".includes(last)) {

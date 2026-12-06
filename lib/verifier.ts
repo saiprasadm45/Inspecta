@@ -107,6 +107,8 @@ async function fetchWithTransientRetry(
     headers: {
       "User-Agent": BROWSER_USER_AGENT,
       Accept: BROWSER_ACCEPT_HEADER,
+      "Accept-Language": "en-US,en;q=0.9",
+      "Upgrade-Insecure-Requests": "1",
     },
     signal: AbortSignal.timeout(timeoutMs),
   };

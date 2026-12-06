@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { ExtractedLink } from "@/lib/linkClassifier";
+import type { PartialAiSummary } from "@/lib/summaryContract";
 import type { AiSummary, CheckResult, ScanResult } from "@/lib/types";
 
 export type LiveScanStatus = "idle" | "scanning" | "complete" | "cancelled" | "error";
@@ -20,6 +21,7 @@ export type ScanSessionState = {
   scanError: string | null;
   scanResult: ScanResult | null;
   aiStatus: AiFetchStatus;
+  aiPartialSummary: PartialAiSummary | null;
   setExtractionResult: (payload: {
     fileName: string;
     fileType: "pdf" | "docx";
@@ -29,10 +31,12 @@ export type ScanSessionState = {
     truncatedLinkCount: number;
   }) => void;
   setConfirmedLinks: (links: ExtractedLink[]) => void;
+  prepareRescanSameResume: () => void;
   startScanSession: () => void;
   recordCheckProgress: (result: CheckResult, proofScore: number) => void;
   completeScan: (scanResult: ScanResult) => void;
   setAiLoading: () => void;
+  setAiPartialSummary: (partial: PartialAiSummary | null) => void;
   setAiSummaryResult: (aiSummary: AiSummary | null, aiUnavailableReason?: string) => void;
   cancelScan: () => void;
   failScan: (message: string) => void;
@@ -55,6 +59,7 @@ const INITIAL_STATE = {
   scanError: null as string | null,
   scanResult: null as ScanResult | null,
   aiStatus: "idle" as AiFetchStatus,
+  aiPartialSummary: null as PartialAiSummary | null,
 };
 
 /** Memory-only scan session store (zero cookies, storage, or server persistence). */
@@ -80,6 +85,19 @@ export const useScanStore = create<ScanSessionState>((set) => ({
       liveScore: 0,
       scanError: null,
       scanResult: null,
+      aiStatus: "idle",
+      aiPartialSummary: null,
+    }),
+  prepareRescanSameResume: () =>
+    set({
+      isConfirmed: true,
+      scanStatus: "idle",
+      liveChecks: {},
+      liveScore: 0,
+      scanError: null,
+      scanResult: null,
+      aiStatus: "idle",
+      aiPartialSummary: null,
     }),
   startScanSession: () =>
     set({
@@ -88,6 +106,8 @@ export const useScanStore = create<ScanSessionState>((set) => ({
       liveScore: 100,
       scanError: null,
       scanResult: null,
+      aiStatus: "idle",
+      aiPartialSummary: null,
     }),
   recordCheckProgress: (result, proofScore) =>
     set((state) => ({
@@ -102,10 +122,12 @@ export const useScanStore = create<ScanSessionState>((set) => ({
       scanError: null,
       aiStatus: scanResult.aiSummary ? "done" : "idle",
     }),
-  setAiLoading: () => set({ aiStatus: "loading" }),
+  setAiLoading: () => set({ aiStatus: "loading", aiPartialSummary: null }),
+  setAiPartialSummary: (partial) => set({ aiPartialSummary: partial }),
   setAiSummaryResult: (aiSummary, aiUnavailableReason) =>
     set((state) => ({
       aiStatus: "done",
+      aiPartialSummary: null,
       scanResult: state.scanResult
         ? {
             ...state.scanResult,

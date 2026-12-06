@@ -103,6 +103,19 @@ test.describe("Inspecta end-to-end journeys", () => {
       () => (window as unknown as { __printCalls: number }).__printCalls,
     );
     expect(printCalls).toBe(1);
+
+    // Rescan same resume triggers a fresh live scan and returns cleanly to report
+    await page.getByRole("button", { name: /rescan same resume/i }).click();
+    await expect(page).toHaveURL(/\/scan$/);
+    await expect(page.getByText("Proof Score Ready")).toBeVisible();
+    await page.getByRole("link", { name: "View Report Card" }).click();
+    await expect(page).toHaveURL(/\/report$/);
+
+    // Clicking Inspecta logo resets session and shows clean Hero without stale "Confirm these links"
+    await page.getByRole("navigation", { name: "Primary Navigation" }).getByRole("link", { name: "Inspecta" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("heading", { name: /Confirm these links/i })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /get started/i })).toBeVisible();
   });
 
   test("broken-links resume displays all five deterministic verdict states", async ({ page }) => {
@@ -236,6 +249,15 @@ test.describe("Inspecta end-to-end journeys", () => {
 
     await page.reload();
     await expect(htmlElement).not.toHaveClass(/dark/);
+  });
+
+  test("homepage hero Get Started button opens the upload section", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { name: /Start Your Resume Audit/i })).toHaveCount(0);
+    await page.getByRole("button", { name: /get started/i }).click();
+    await expect(page.getByRole("heading", { name: /Start Your Resume Audit/i })).toBeVisible();
+    await expect(page.getByText(/Drop your resume here, or click to browse/i)).toBeVisible();
   });
 
   test("warns on non-resume PDFs and blocks scan when zero links exist", async ({ page }) => {

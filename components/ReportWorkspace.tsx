@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowLeft, Download, FileText, RotateCcw, Shield } from "lucide-react";
+import { ArrowLeft, Download, FileText, Home, RefreshCw, RotateCcw, Shield } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { z } from "zod";
 import { ProofScoreRing } from "@/components/ProofScoreRing";
 import { ReportAiSection } from "@/components/ReportAiSection";
 import { ReportEmailSection } from "@/components/ReportEmailSection";
@@ -13,15 +13,20 @@ import { Button } from "@/components/ui/button";
 import { AI_UNAVAILABLE_MESSAGE } from "@/lib/constants";
 import { describeProofScore, formatAuditTimestamp } from "@/lib/reportHelpers";
 import { useScanStore } from "@/lib/scanStore";
-import { AiSummarySchema } from "@/lib/types";
-
-const SummaryApiClientSchema = z.object({
-  aiSummary: AiSummarySchema.nullable(),
-  aiUnavailableReason: z.string().optional(),
-});
+import { streamSummaryRequest } from "@/lib/streamSummary";
 
 export function ReportWorkspace() {
-  const { scanResult, aiStatus, setAiLoading, setAiSummaryResult, resetSession } = useScanStore();
+  const router = useRouter();
+  const {
+    scanResult,
+    aiStatus,
+    aiPartialSummary,
+    setAiLoading,
+    setAiPartialSummary,
+    setAiSummaryResult,
+    prepareRescanSameResume,
+    resetSession,
+  } = useScanStore();
   const requestedScanIdRef = useRef<string | null>(null);
   const aiAbortRef = useRef<AbortController | null>(null);
 
@@ -48,30 +53,27 @@ export function ReportWorkspace() {
     aiAbortRef.current = controller;
     setAiLoading();
 
-    fetch("/api/summary", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
-      body: JSON.stringify({
+    void streamSummaryRequest(
+      {
         fileName: scanResult.fileName,
         proofScore: scanResult.proofScore,
         summaryCounts: scanResult.summaryCounts,
         checks: scanResult.checks,
         claimMatches: scanResult.claimMatches,
-      }),
-    })
-      .then(async (res) => {
-        if (!res.ok) {
-          setAiSummaryResult(null, AI_UNAVAILABLE_MESSAGE);
-          return;
-        }
-        const parsed = SummaryApiClientSchema.safeParse(await res.json());
-        if (!parsed.success) {
-          setAiSummaryResult(null, AI_UNAVAILABLE_MESSAGE);
-          return;
-        }
-        setAiSummaryResult(parsed.data.aiSummary, parsed.data.aiUnavailableReason);
-      })
+      },
+      {
+        signal: controller.signal,
+        onEvent: (event) => {
+          if (event.type === "chunk") {
+            setAiPartialSummary(event.partial);
+          } else if (event.type === "done") {
+            setAiSummaryResult(event.aiSummary);
+          } else if (event.type === "unavailable") {
+            setAiSummaryResult(null, event.aiUnavailableReason);
+          }
+        },
+      },
+    )
       .catch(() => {
         if (!controller.signal.aborted) {
           setAiSummaryResult(null, AI_UNAVAILABLE_MESSAGE);
@@ -82,7 +84,7 @@ export function ReportWorkspace() {
           aiAbortRef.current = null;
         }
       });
-  }, [aiStatus, scanResult, setAiLoading, setAiSummaryResult]);
+  }, [aiStatus, scanResult, setAiLoading, setAiPartialSummary, setAiSummaryResult]);
 
   if (!scanResult) {
     return (
@@ -101,6 +103,13 @@ export function ReportWorkspace() {
         </Link>
       </div>
     );
+  }
+
+  function handleRescanSame() {
+    aiAbortRef.current?.abort();
+    aiAbortRef.current = null;
+    prepareRescanSameResume();
+    router.push("/scan");
   }
 
   const interpretation = describeProofScore(scanResult.proofScore, scanResult.summaryCounts);
@@ -144,13 +153,25 @@ export function ReportWorkspace() {
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download report (PDF)</span>
               </Button>
+              <Button variant="secondary" onClick={handleRescanSame}>
+                <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                <span>Rescan same resume</span>
+              </Button>
               <Link
                 href="/upload"
                 onClick={() => resetSession()}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border bg-surface px-5 py-2.5 font-mono text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 font-mono text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Scan another</span>
+                <span>Scan new resume</span>
+              </Link>
+              <Link
+                href="/"
+                onClick={() => resetSession()}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 font-mono text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
+              >
+                <Home className="h-4 w-4" aria-hidden="true" />
+                <span>Back to home</span>
               </Link>
               <Link
                 href="/scan"
@@ -198,6 +219,7 @@ export function ReportWorkspace() {
       <ReportEmailSection checks={scanResult.checks} />
       <ReportAiSection
         aiSummary={scanResult.aiSummary}
+        partialSummary={aiPartialSummary}
         aiUnavailableReason={scanResult.aiUnavailableReason}
         isLoading={aiStatus === "loading"}
       />

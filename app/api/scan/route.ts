@@ -5,15 +5,23 @@ import { createScanNdjsonStream } from "@/lib/scanRunner";
 
 export async function POST(request: Request): Promise<Response> {
   const clientIp = getClientIp(request);
-  const limit = checkRateLimit(clientIp);
-  if (!limit.allowed) {
-    return NextResponse.json(
-      { error: RATE_LIMIT_ERROR_MESSAGE },
-      {
-        status: 429,
-        headers: { "Retry-After": String(limit.retryAfterSeconds) },
-      },
-    );
+  const isLoopbackIp =
+    clientIp === "local" ||
+    clientIp === "127.0.0.1" ||
+    clientIp === "::1" ||
+    clientIp === "::ffff:127.0.0.1";
+  const bypassDevLocalLimit = process.env.NODE_ENV === "development" && isLoopbackIp;
+  if (!bypassDevLocalLimit) {
+    const limit = checkRateLimit(clientIp);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: RATE_LIMIT_ERROR_MESSAGE },
+        {
+          status: 429,
+          headers: { "Retry-After": String(limit.retryAfterSeconds) },
+        },
+      );
+    }
   }
 
   let body: unknown;

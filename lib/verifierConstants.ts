@@ -26,6 +26,7 @@ export const BOT_CHALLENGE_SERVER_MARKERS = [
 export const BOT_CHALLENGE_HEADER_NAMES = [
   "cf-ray",
   "cf-mitigated",
+  "x-vercel-mitigated",
   "x-datadome",
   "x-px-vid",
   "x-iinfo",
@@ -35,6 +36,7 @@ export const BOT_CHALLENGE_HEADER_NAMES = [
 export const BOT_CHALLENGE_BODY_MARKERS = [
   "just a moment...",
   "attention required! | cloudflare",
+  "vercel security checkpoint",
   "cf-browser-verification",
   "cf-challenge",
   "verify you are human",
@@ -228,7 +230,7 @@ export const REPO_STALE_DAYS = 180;
 
 export const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta";
 export const GEMINI_MODEL = "gemini-2.5-flash";
-export const GEMINI_TIMEOUT_MS = 8000;
+export const GEMINI_TIMEOUT_MS = 15_000;
 export const GEMINI_MAX_PROMPT_CHARS = 12_000;
 export const AI_UNAVAILABLE_MESSAGE =
   "AI summary unavailable right now — your checks are still 100% valid.";

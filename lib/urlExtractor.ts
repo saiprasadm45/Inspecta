@@ -31,6 +31,9 @@ const WRAPPED_URL_RE =
 const WRAPPED_DOT_URL_RE =
   /((?:https?:\/\/|www\.)[^\s]*?\.)\r?\n[ \t]*([a-z0-9][a-z0-9._~:/?#[\]@!$&'()*+,;=%-]*)/g;
 
+const WRAPPED_KNOWN_HOST_RE =
+  /\b([a-z0-9-]+(?:\.[a-z0-9-]+)*\.)\r?\n[ \t]*((?:vercel\.app|netlify\.app|herokuapp\.com|onrender\.com|railway\.app|fly\.dev|pages\.dev|github\.io|notion\.site|carrd\.co|read\.cv|bento\.me|linktr\.ee)(?:\/[^\s<>"'`]*)?)/gi;
+
 function deobfuscateEmails(text: string): string {
   const cleanDomain = (rawDomain: string) =>
     rawDomain
@@ -51,14 +54,18 @@ function deobfuscateEmails(text: string): string {
 }
 
 export function normalizeTextForExtraction(rawText: string): string {
-  let text = rawText.replace(/\r\n?/g, "\n");
+  let text = rawText
+    .replace(/[\u200B-\u200D\uFEFF\u00AD]/g, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/\r\n?/g, "\n");
   text = text.replace(/\b(https?):\s*\/\/\s*/gi, "$1://");
 
   // Rejoin multi-line wrapped URLs (common in Canva/multi-column PDFs).
   for (let pass = 0; pass < 5; pass++) {
     const next = text
       .replace(WRAPPED_URL_RE, "$1$2")
-      .replace(WRAPPED_DOT_URL_RE, "$1$2");
+      .replace(WRAPPED_DOT_URL_RE, "$1$2")
+      .replace(WRAPPED_KNOWN_HOST_RE, "$1$2");
     if (next === text) {
       break;
     }

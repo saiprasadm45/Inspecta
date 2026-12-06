@@ -1,8 +1,13 @@
+"use client";
+
 import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { useScanStore } from "@/lib/scanStore";
 
 export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
+  const { scanStatus, resetSession } = useScanStore();
+
   return (
     <header className="no-print sticky top-0 z-40 w-full border-b border-border bg-background">
       <nav
@@ -12,6 +17,7 @@ export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
         <div className="flex items-center gap-8">
           <Link
             href="/"
+            onClick={() => resetSession()}
             className="flex min-h-[44px] items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover rounded-lg px-1"
           >
             <ShieldCheck className="h-5 w-5 text-accent-text" aria-hidden="true" />
@@ -47,6 +53,11 @@ export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
           {showUploadCta ? (
             <Link
               href="/upload"
+              onClick={() => {
+                if (scanStatus === "complete") {
+                  resetSession();
+                }
+              }}
               className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-3 py-2 font-mono text-xs font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover sm:px-4 sm:text-sm"
             >
               Upload Resume
