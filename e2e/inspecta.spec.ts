@@ -111,11 +111,11 @@ test.describe("Inspecta end-to-end journeys", () => {
     await page.getByRole("link", { name: "View Report Card" }).click();
     await expect(page).toHaveURL(/\/report$/);
 
-    // Clicking Inspecta logo resets session and shows clean Hero without stale "Confirm these links"
+    // Clicking Inspecta logo resets session and shows clean Hero without upload form or stale links
     await page.getByRole("navigation", { name: "Primary Navigation" }).getByRole("link", { name: "Inspecta" }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole("heading", { name: /Confirm these links/i })).toHaveCount(0);
-    await expect(page.getByRole("button", { name: /get started/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: /get started/i })).toBeVisible();
   });
 
   test("broken-links resume displays all five deterministic verdict states", async ({ page }) => {
@@ -251,12 +251,13 @@ test.describe("Inspecta end-to-end journeys", () => {
     await expect(htmlElement).not.toHaveClass(/dark/);
   });
 
-  test("homepage hero Get Started button opens the upload section", async ({ page }) => {
+  test("homepage hero Get Started routes to dedicated upload page", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { name: /Start Your Resume Audit/i })).toHaveCount(0);
-    await page.getByRole("button", { name: /get started/i }).click();
-    await expect(page.getByRole("heading", { name: /Start Your Resume Audit/i })).toBeVisible();
+    await expect(page.getByText(/Drop your resume here, or click to browse/i)).toHaveCount(0);
+    await expect(page.getByText(/NO DATABASE/i).first()).toBeVisible();
+    await page.getByRole("link", { name: /get started/i }).click();
+    await expect(page).toHaveURL(/\/upload$/);
     await expect(page.getByText(/Drop your resume here, or click to browse/i)).toBeVisible();
   });
 

@@ -1,18 +1,15 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Lock, ShieldCheck, Sparkles, Terminal } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, CheckCircle2, DatabaseZap, Lock, ShieldCheck, Sparkles, Terminal } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { UploadWorkspace } from "@/components/UploadWorkspace";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { useScanStore } from "@/lib/scanStore";
 
 const HERO_PILLARS = [
-  "Extracts embedded PDF hyperlinks & text URLs in RAM",
-  "Checks live deployments, GitHub commits, READMEs & email syntax",
-  "Never penalizes LinkedIn or Cloudflare bot walls in Proof Score",
+  "100% in-memory PDF & DOCX parsing — zero database, zero files stored, zero cookies",
+  "Checks live deployments, GitHub commits, READMEs & email syntax concurrently",
+  "Never penalizes LinkedIn or Cloudflare bot walls in your deterministic Proof Score",
 ] as const;
 
 const PREVIEW_TELEMETRY = [
@@ -24,35 +21,8 @@ const PREVIEW_TELEMETRY = [
 
 export function HeroLanding() {
   const prefersReducedMotion = useReducedMotion();
-  const { fileName, scanStatus, resetSession } = useScanStore();
-  const hasActiveDraft = Boolean(fileName && scanStatus !== "complete");
-  const [uploadExpanded, setUploadExpanded] = useState(hasActiveDraft);
-  const uploadSectionRef = useRef<HTMLDivElement>(null);
-
-  const isUploadOpen = uploadExpanded || hasActiveDraft;
+  const { resetSession } = useScanStore();
   const duration = prefersReducedMotion ? 0 : 0.28;
-
-  useEffect(() => {
-    if (isUploadOpen) {
-      uploadSectionRef.current?.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "nearest",
-      });
-    }
-  }, [isUploadOpen, prefersReducedMotion]);
-
-  function handleGetStarted() {
-    if (scanStatus === "complete") {
-      resetSession();
-    }
-    setUploadExpanded(true);
-    window.setTimeout(() => {
-      uploadSectionRef.current?.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "center",
-      });
-    }, 60);
-  }
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 pb-16 pt-12 sm:px-8 md:pb-24 md:pt-20">
@@ -63,23 +33,29 @@ export function HeroLanding() {
           transition={{ duration, ease: "easeOut" }}
           className="space-y-7 lg:col-span-7"
         >
-          <div className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-verified" aria-hidden="true" />
-            <span className="font-mono text-xs font-medium text-accent-text">
-              Zero retention · In-memory audit · No account required
+          <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-verified/40 bg-verified/10 px-4 py-2">
+            <ShieldCheck className="h-4 w-4 text-accent-text" aria-hidden="true" />
+            <span className="font-mono text-xs font-semibold text-accent-text">
+              SECURE BY DESIGN · NO DATABASE · ZERO DATA RETENTION · NO LOGIN
             </span>
           </div>
 
           <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl sm:leading-[1.12]">
-            Your resume makes claims. Inspecta verifies every piece of proof.
+            Your resume makes claims. Inspecta checks the proof — with zero database.
           </h1>
 
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Before a hiring manager or recruiter clicks a broken portfolio link, Inspecta extracts
-            every hyperlink from your PDF or DOCX in memory, checks live deployments for hidden
-            runtime errors, audits linked GitHub repositories against your claimed stack, and
-            streams a recruiter-ready Proof Score report.
+            Before a recruiter clicks a broken portfolio link, Inspecta extracts every hyperlink
+            from your PDF or DOCX strictly in RAM, inspects live apps and GitHub repositories in
+            real time, and discards everything the moment you leave.
           </p>
+
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm">
+            <DatabaseZap className="h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
+            <span className="font-medium text-foreground">
+              Private MVP guarantee: No database, no cloud storage, no accounts, and no tracking cookies.
+            </span>
+          </div>
 
           <ul className="space-y-2.5 text-sm text-foreground">
             {HERO_PILLARS.map((item) => (
@@ -91,15 +67,14 @@ export function HeroLanding() {
           </ul>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Button
-              className="px-6 py-3"
-              onClick={handleGetStarted}
-              aria-expanded={isUploadOpen}
-              aria-controls="upload"
+            <Link
+              href="/upload"
+              onClick={() => resetSession()}
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-mono text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
             >
-              <span>{isUploadOpen ? "Upload Section Open" : "Get Started"}</span>
+              <span>Get Started</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
+            </Link>
 
             <Link
               href="/how-it-works"
@@ -161,7 +136,7 @@ export function HeroLanding() {
             <div className="flex items-center justify-between border-t border-border bg-surface px-5 py-3 font-mono text-xs text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <Lock className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
-                <span>RAM-only · 5s timeout</span>
+                <span>RAM-only · No DB</span>
               </span>
               <span className="flex items-center gap-1.5 text-foreground">
                 <Sparkles className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
@@ -171,49 +146,6 @@ export function HeroLanding() {
           </div>
         </motion.div>
       </div>
-
-      <AnimatePresence initial={false}>
-        {isUploadOpen ? (
-          <motion.div
-            id="upload"
-            ref={uploadSectionRef}
-            key="home-upload-section"
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: "easeOut" }}
-            className="mx-auto mt-14 max-w-2xl"
-          >
-            <div className="rounded-xl border border-border bg-surface p-6 sm:p-8">
-              <div className="mb-5 flex items-center justify-between gap-3 border-b border-border pb-4">
-                <div className="flex items-center gap-2.5">
-                  <ShieldCheck className="h-5 w-5 text-accent-text" aria-hidden="true" />
-                  <div>
-                    <h2 className="font-display text-lg font-semibold text-foreground">
-                      Start Your Resume Audit
-                    </h2>
-                    <p className="text-xs text-muted-foreground">
-                      Upload a PDF or DOCX to extract and confirm links before scanning.
-                    </p>
-                  </div>
-                </div>
-                {!hasActiveDraft ? (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setUploadExpanded(false)}
-                    aria-label="Close upload section"
-                  >
-                    Close
-                  </Button>
-                ) : null}
-              </div>
-
-              <UploadWorkspace />
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
     </section>
   );
 }

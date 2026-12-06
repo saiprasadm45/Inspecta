@@ -92,12 +92,8 @@ export function ReportAiSection({
           ) : null}
         </div>
       ) : (
-        <div className="print-break-avoid space-y-2 rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
-          <p>{aiUnavailableReason ?? AI_UNAVAILABLE_MESSAGE}</p>
-          <p className="font-mono text-xs text-muted-foreground">
-            Note: Live AI summaries require a valid server-side GEMINI_API_KEY and network access to
-            the Gemini API. All link checks and Proof Score calculations remain 100% deterministic.
-          </p>
+        <div className="print-break-avoid rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
+          {aiUnavailableReason ?? AI_UNAVAILABLE_MESSAGE}
         </div>
       )}
     </section>

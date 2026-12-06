@@ -127,6 +127,87 @@ function encodeEvent(event: SummaryStreamEvent): Uint8Array {
   return encoder.encode(`${JSON.stringify(event)}\n`);
 }
 
+function formatHttpUnavailableReason(status: number): string {
+  if (status === 401 || status === 403) {
+    return `AI summary unavailable right now (Gemini API key rejected — HTTP ${status}) — your checks are still 100% valid.`;
+  }
+  if (status === 429) {
+    return "AI summary unavailable right now (Gemini API quota or rate limit reached — HTTP 429) — your checks are still 100% valid.";
+  }
+  if (status >= 400) {
+    return `AI summary unavailable right now (Gemini API error HTTP ${status}) — your checks are still 100% valid.`;
+  }
+  return AI_UNAVAILABLE_MESSAGE;
+}
+
+const STREAM_ATTEMPT_CONFIGS = [
+  { model: GEMINI_MODEL, includeThinkingBudgetZero: true },
+] as const;
+
+const GeminiListModelsSchema = z.object({
+  models: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        supportedGenerationMethods: z.array(z.string()).optional(),
+      }),
+    )
+    .optional(),
+});
+
+let cachedDiscoveredModel: string | null = null;
+
+async function discoverGeminiModel(params: {
+  apiKey: string;
+  fetchFn: typeof fetch;
+  signal: AbortSignal;
+  exclude?: Set<string>;
+}): Promise<string | null> {
+  try {
+    const res = await params.fetchFn(`${GEMINI_API_BASE}/models?pageSize=50`, {
+      method: "GET",
+      headers: { "x-goog-api-key": params.apiKey },
+      signal: params.signal,
+    });
+    if (!res.ok) {
+      console.warn(`[summary-stream] ListModels returned HTTP ${res.status}`);
+      return null;
+    }
+    const parsed = GeminiListModelsSchema.safeParse(await res.json());
+    if (!parsed.success || !parsed.data.models) {
+      return null;
+    }
+
+    const candidates = parsed.data.models
+      .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
+      .map((m) => m.name.replace(/^models\//, ""))
+      .filter(
+        (id) =>
+          id.includes("gemini") &&
+          !/embedding|aqa|tts|image|imagen|veo|robotics|computer-use|audio|live/i.test(id) &&
+          !params.exclude?.has(id),
+      );
+
+    console.warn(`[summary-stream] Available candidates: ${candidates.slice(0, 12).join(", ")}`);
+    if (candidates.length === 0) {
+      return null;
+    }
+
+    const preferred =
+      candidates.find((id) => /^gemini-3\.5-flash$/i.test(id)) ??
+      candidates.find((id) => /^gemini-flash-latest$/i.test(id)) ??
+      candidates.find((id) => /^gemini-3.*flash/i.test(id)) ??
+      candidates.find((id) => /^gemini-2\.5-flash(?!-lite)/i.test(id)) ??
+      candidates.find((id) => /flash/i.test(id)) ??
+      candidates[0];
+
+    console.warn(`[summary-stream] Discovered available Gemini model: ${preferred}`);
+    return preferred ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export function createAiSummaryNdjsonStream(
   input: AiSummaryRequest,
   options: GeminiSummaryDeps & { signal?: AbortSignal } = {},
@@ -144,44 +225,128 @@ export function createAiSummaryNdjsonStream(
       };
 
       if (!apiKey) {
-        safeEnqueue({ type: "unavailable", aiUnavailableReason: AI_UNAVAILABLE_MESSAGE });
+        console.warn("[summary-stream] GEMINI_API_KEY is not configured in server environment.");
+        safeEnqueue({
+          type: "unavailable",
+          aiUnavailableReason:
+            "AI summary unavailable right now (GEMINI_API_KEY is not configured on the server) — your checks are still 100% valid.",
+        });
         controller.close();
         return;
       }
 
-      const endpoint = `${GEMINI_API_BASE}/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse`;
       const timeoutSignal = AbortSignal.timeout(timeoutMs);
       const signal = options.signal
         ? AbortSignal.any([options.signal, timeoutSignal])
         : timeoutSignal;
 
       try {
-        const response = await fetchFn(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": apiKey,
-          },
-          body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: buildSummaryPrompt(input) }] }],
-            generationConfig: {
-              responseMimeType: "application/json",
-              temperature: 0.2,
-              maxOutputTokens: 2048,
-              thinkingConfig: { thinkingBudget: 0 },
-            },
-          }),
-          signal,
-        });
+        let response: Response | null = null;
+        let lastStatus = 0;
 
-        if (!response.ok || !response.body) {
+        const attemptModels: Array<{ model: string; includeThinkingBudgetZero: boolean }> = cachedDiscoveredModel
+          ? [{ model: cachedDiscoveredModel, includeThinkingBudgetZero: false }, ...STREAM_ATTEMPT_CONFIGS]
+          : [...STREAM_ATTEMPT_CONFIGS];
+
+        const tryStreamModel = async (attempt: { model: string; includeThinkingBudgetZero: boolean }) => {
+          const endpoint = `${GEMINI_API_BASE}/models/${attempt.model}:streamGenerateContent?alt=sse`;
+          const generationConfig: Record<string, unknown> = {
+            responseMimeType: "application/json",
+            temperature: 0.2,
+            maxOutputTokens: 2048,
+          };
+          if (attempt.includeThinkingBudgetZero) {
+            generationConfig.thinkingConfig = { thinkingBudget: 0 };
+          }
+          return fetchFn(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey,
+            },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: buildSummaryPrompt(input) }] }],
+              generationConfig,
+            }),
+            signal,
+          });
+        };
+
+        for (const attempt of attemptModels) {
+          const candidateResponse = await tryStreamModel(attempt);
+
+          if (candidateResponse.ok && candidateResponse.body) {
+            response = candidateResponse;
+            break;
+          }
+
+          lastStatus = candidateResponse.status;
+          const errSnippet = await candidateResponse.text().catch(() => "");
+          console.warn(
+            `[summary-stream] ${attempt.model} (thinkingZero=${attempt.includeThinkingBudgetZero}) HTTP ${lastStatus}: ${errSnippet.slice(0, 200)}`,
+          );
+          if (lastStatus !== 400 && lastStatus !== 404) {
+            response = candidateResponse;
+            break;
+          }
+        }
+
+        if ((!response || !response.ok) && (lastStatus === 400 || lastStatus === 404)) {
+          if (lastStatus === 400) {
+            const noThinkRes = await tryStreamModel({
+              model: GEMINI_MODEL,
+              includeThinkingBudgetZero: false,
+            });
+            if (noThinkRes.ok && noThinkRes.body) {
+              response = noThinkRes;
+            } else {
+              lastStatus = noThinkRes.status;
+            }
+          }
+
+          if (!response || !response.ok) {
+            const exclude = new Set<string>([GEMINI_MODEL]);
+            const discovered = await discoverGeminiModel({ apiKey, fetchFn, signal, exclude });
+            if (discovered) {
+              cachedDiscoveredModel = discovered;
+              let discoveredRes = await tryStreamModel({
+                model: discovered,
+                includeThinkingBudgetZero: true,
+              });
+              if (discoveredRes.status === 400) {
+                discoveredRes = await tryStreamModel({
+                  model: discovered,
+                  includeThinkingBudgetZero: false,
+                });
+              }
+              if (discoveredRes.ok && discoveredRes.body) {
+                response = discoveredRes;
+              } else {
+                lastStatus = discoveredRes.status;
+              }
+            }
+          }
+        }
+
+        if (!response || !response.ok || !response.body) {
+          if (lastStatus === 401 || lastStatus === 403 || lastStatus === 429) {
+            safeEnqueue({
+              type: "unavailable",
+              aiUnavailableReason: formatHttpUnavailableReason(lastStatus),
+            });
+            controller.close();
+            return;
+          }
+
           const fallback = await generateAiSummary(input, { apiKey, fetchFn, timeoutMs });
           if (fallback.aiSummary) {
             safeEnqueue({ type: "done", aiSummary: fallback.aiSummary });
           } else {
             safeEnqueue({
               type: "unavailable",
-              aiUnavailableReason: fallback.aiUnavailableReason ?? AI_UNAVAILABLE_MESSAGE,
+              aiUnavailableReason: lastStatus
+                ? formatHttpUnavailableReason(lastStatus)
+                : (fallback.aiUnavailableReason ?? AI_UNAVAILABLE_MESSAGE),
             });
           }
           controller.close();
@@ -245,6 +410,7 @@ export function createAiSummaryNdjsonStream(
         if (finalized) {
           safeEnqueue({ type: "done", aiSummary: finalized });
         } else {
+          console.warn("[summary-stream] Streamed output failed schema check; retrying once.");
           const retry = await generateAiSummary(input, { apiKey, fetchFn, timeoutMs });
           if (retry.aiSummary) {
             safeEnqueue({ type: "done", aiSummary: retry.aiSummary });
@@ -255,8 +421,18 @@ export function createAiSummaryNdjsonStream(
             });
           }
         }
-      } catch {
-        safeEnqueue({ type: "unavailable", aiUnavailableReason: AI_UNAVAILABLE_MESSAGE });
+      } catch (error) {
+        if (options.signal?.aborted) {
+          return;
+        }
+        const isTimeout = error instanceof Error && (error.name === "TimeoutError" || /timed?\s*out/i.test(error.message));
+        console.warn("[summary-stream] Failed:", isTimeout ? "timeout" : "network/fetch error");
+        safeEnqueue({
+          type: "unavailable",
+          aiUnavailableReason: isTimeout
+            ? "AI summary unavailable right now (Gemini API timed out) — your checks are still 100% valid."
+            : "AI summary unavailable right now (could not reach Gemini API) — your checks are still 100% valid.",
+        });
       } finally {
         try {
           controller.close();
