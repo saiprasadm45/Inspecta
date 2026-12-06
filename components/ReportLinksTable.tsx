@@ -37,7 +37,7 @@ export function ReportLinksTable({ checks }: { checks: CheckResult[] }) {
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <h2 id="section-verified-links" className="font-display text-2xl font-semibold text-foreground">
-            1. Verified Links
+            2. Verified Links
           </h2>
           <p className="text-sm text-muted-foreground">
             HTTP status, TLS validity, and live-page inspection for every extracted URL and address.

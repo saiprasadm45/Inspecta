@@ -9,7 +9,7 @@ export function ReportEmailSection({ checks }: { checks: CheckResult[] }) {
     <section aria-labelledby="section-email-checks" className="space-y-4">
       <div>
         <h2 id="section-email-checks" className="font-display text-2xl font-semibold text-foreground">
-          3. Email Checks
+          4. Email Checks
         </h2>
         <p className="text-sm text-muted-foreground">
           Offline RFC-style syntax verification and common provider typo detection.

@@ -31,7 +31,7 @@ export function ReportAiSection({
       <div className="flex items-center justify-between gap-2">
         <div>
           <h2 id="section-ai-feedback" className="font-display text-2xl font-semibold text-foreground">
-            4. AI Feedback
+            1. AI Feedback
           </h2>
           <p className="text-sm text-muted-foreground">
             Recruiter-perspective summary and prioritized fixes generated from deterministic checks.

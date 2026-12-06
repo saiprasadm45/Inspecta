@@ -19,7 +19,7 @@ export function ReportRepoSection({
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <h2 id="section-github-signals" className="font-display text-2xl font-semibold text-foreground">
-            2. GitHub Repository Signals
+            3. GitHub Repository Signals
           </h2>
           <p className="text-sm text-muted-foreground">
             Public repository metadata, README presence, commit recency, and language breakdown.

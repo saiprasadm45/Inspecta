@@ -213,16 +213,15 @@ export function ReportWorkspace() {
           </div>
         </div>
       </section>
-
-      <ReportLinksTable checks={scanResult.checks} />
-      <ReportRepoSection checks={scanResult.checks} claimMatches={scanResult.claimMatches} />
-      <ReportEmailSection checks={scanResult.checks} />
       <ReportAiSection
         aiSummary={scanResult.aiSummary}
         partialSummary={aiPartialSummary}
         aiUnavailableReason={scanResult.aiUnavailableReason}
         isLoading={aiStatus === "loading"}
       />
+      <ReportLinksTable checks={scanResult.checks} />
+      <ReportRepoSection checks={scanResult.checks} claimMatches={scanResult.claimMatches} />
+      <ReportEmailSection checks={scanResult.checks} />
     </div>
   );
 }
