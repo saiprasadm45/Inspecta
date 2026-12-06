@@ -1,0 +1,55 @@
+import { ShieldCheck } from "lucide-react";
+import Link from "next/link";
+
+export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
+  return (
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background">
+      <nav
+        aria-label="Primary Navigation"
+        className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-8"
+      >
+        <div className="flex items-center gap-8">
+          <Link
+            href="/"
+            className="flex min-h-[44px] items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover rounded-lg px-1"
+          >
+            <ShieldCheck className="h-5 w-5 text-accent-text" aria-hidden="true" />
+            <span>Inspecta</span>
+          </Link>
+
+          <div className="hidden items-center gap-2 md:flex">
+            <Link
+              href="/#how-it-works"
+              className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
+            >
+              How it works
+            </Link>
+            <Link
+              href="/#privacy"
+              className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
+            >
+              Privacy
+            </Link>
+            <a
+              href="https://github.com/saiprasadm45/Inspecta"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        {showUploadCta ? (
+          <Link
+            href="/upload"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-4 py-2 font-mono text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
+          >
+            Upload Resume
+          </Link>
+        ) : null}
+      </nav>
+    </header>
+  );
+}

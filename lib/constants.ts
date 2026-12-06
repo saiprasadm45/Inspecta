@@ -3,6 +3,23 @@ export const MAX_PDF_PAGES = 5;
 export const MAX_EXTRACTED_LINKS = 50;
 export const CONTEXT_WINDOW_CHARS = 320;
 
+export const ALLOWED_RESUME_EXTENSIONS = [".pdf", ".docx"] as const;
+
+export const ALLOWED_RESUME_MIME_TYPES = new Set([
+  "application/pdf",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+]);
+
+export const UPLOAD_ERRORS = {
+  REQUIRED: "Please choose a PDF or DOCX resume to inspect.",
+  EMPTY_FILE: "This file appears to be empty — please choose a valid resume.",
+  TOO_LARGE: "This file is too large — try a smaller PDF or DOCX under 5 MB.",
+  UNSUPPORTED_TYPE: "Unsupported file format — please upload a .pdf or .docx resume.",
+  EXTRACT_FAILED: "We couldn't read that resume right now — please try again.",
+  INVALID_LINK_URL: "Enter a valid web link (https://...) or email address.",
+  NO_LINKS_SELECTED: "Select at least one link to include in the check.",
+} as const;
+
 export const PDF_MAGIC_PREFIX = "%PDF-";
 export const DOCX_MAGIC_BYTES = [0x50, 0x4b, 0x03, 0x04] as const;
 
