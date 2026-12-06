@@ -17,3 +17,6 @@ Prop-driven UI primitives and feature components built on CSS design tokens from
 - **`ExtractedDocumentPanel.tsx`**: Left-column resume text preview with color-coded inline link highlights and mobile collapsible toggle.
   - Props: `extractedText: string`, `links: ExtractedLink[]`.
 - **`ScanWorkspace.tsx`**: Split-pane live verification workspace streaming NDJSON check events from `POST /api/scan` with `AbortController` cancel support.
+- **`ClaimMismatchCard.tsx`**: Renders a single GitHub claim-vs-repo comparison (`MATCH` or `MISMATCH`) with claimed tech badges, language distribution, and suggestion text.
+  - Props: `match: ClaimMatch`.
+- **`ReportWorkspace.tsx`**: Full audit report card screen (`/report`) with Proof Score overview, browser print-to-PDF action (`@media print` stylesheet), verified links table, GitHub repo signals, email checks, and AI feedback section.

@@ -207,17 +207,27 @@ export function ScanWorkspace() {
               </>
             ) : (
               <>
-                <Button variant="ghost" size="sm" onClick={handleRetry}>
-                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                  <span>Rescan links</span>
-                </Button>
-                <Link
-                  href="/upload"
-                  onClick={() => resetSession()}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-4 py-2 font-mono text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
-                >
-                  Scan another
-                </Link>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button variant="ghost" size="sm" onClick={handleRetry}>
+                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                    <span>Rescan</span>
+                  </Button>
+                  <Link
+                    href="/upload"
+                    onClick={() => resetSession()}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-border bg-card px-3.5 py-2 font-mono text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
+                  >
+                    Scan another
+                  </Link>
+                </div>
+                {scanStatus === "complete" ? (
+                  <Link
+                    href="/report"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-4 py-2 font-mono text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
+                  >
+                    View Report Card
+                  </Link>
+                ) : null}
               </>
             )}
           </div>

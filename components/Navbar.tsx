@@ -4,7 +4,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background">
+    <header className="no-print sticky top-0 z-40 w-full border-b border-border bg-background">
       <nav
         aria-label="Primary Navigation"
         className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-8"

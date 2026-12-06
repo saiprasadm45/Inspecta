@@ -1,0 +1,15 @@
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { ReportWorkspace } from "@/components/ReportWorkspace";
+
+export default function ReportPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <Navbar />
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-8 sm:py-12">
+        <ReportWorkspace />
+      </main>
+      <Footer />
+    </div>
+  );
+}

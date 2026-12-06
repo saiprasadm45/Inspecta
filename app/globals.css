@@ -83,3 +83,47 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :root,
+  html.dark {
+    color-scheme: light !important;
+    --background: #ffffff !important;
+    --surface: #ffffff !important;
+    --card: #ffffff !important;
+    --surface-hover: #ffffff !important;
+    --border: #d4d4d8 !important;
+    --foreground: #111315 !important;
+    --muted-foreground: #3f3f46 !important;
+    --accent-text: #111315 !important;
+    --verified: #111315 !important;
+    --warning: #111315 !important;
+    --destructive: #111315 !important;
+    --destructive-text: #111315 !important;
+    --unverified: #3f3f46 !important;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111315 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
