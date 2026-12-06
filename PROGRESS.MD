@@ -21,9 +21,9 @@ move it from Next to Done, tick the box, and commit.
 - [x] P8 — Live scan screen with streaming results (screen S2)
 - [x] P9 — Report card screen + print stylesheet (screen S3, FR-28)
 - [x] P10 — Gemini summary route + graceful fallback (FR-23 to FR-26)
+- [x] P11 — Claim-vs-repo matcher (FR-21, FR-22)
 
 ## Next (do in this order)
-- [ ] P11 — Claim-vs-repo matcher (FR-21, FR-22)
 - [ ] P12 — Responsive + accessibility + SEO polish
 - [ ] P13 — Playwright e2e tests + final QA
 

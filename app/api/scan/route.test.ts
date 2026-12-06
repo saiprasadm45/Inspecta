@@ -78,6 +78,57 @@ describe("scan streaming pipeline", () => {
     expect(doneEvents[0].scanResult.checks).toHaveLength(2);
   });
 
+  it("computes claim-vs-repo mismatches and applies Proof Score penalty in final ScanResult", async () => {
+    const fetchFn = vi.fn<typeof fetch>(async (input) => {
+      const url = String(input);
+      if (url === "https://api.github.com/repos/alice/chat-app") {
+        return Response.json({
+          full_name: "alice/chat-app",
+          archived: false,
+          pushed_at: new Date().toISOString(),
+          language: "HTML",
+          size: 50,
+        });
+      }
+      if (url === "https://api.github.com/repos/alice/chat-app/languages") {
+        return Response.json({ HTML: 9200, CSS: 800 });
+      }
+      return Response.json({ name: "README.md" });
+    });
+
+    const stream = createScanNdjsonStream(
+      {
+        fileName: "alice.pdf",
+        fileType: "pdf",
+        links: [
+          {
+            id: "gh1",
+            url: "https://github.com/alice/chat-app",
+            rawUrl: "https://github.com/alice/chat-app",
+            host: "github.com",
+            linkType: "GITHUB_REPO",
+            extractedFrom: "annotation",
+            needsConfirmation: false,
+            contextText: "Built real-time chat with React + Socket.io",
+          },
+        ],
+      },
+      {
+        verifierDeps: {
+          fetchFn,
+          githubToken: "",
+          dnsLookupFn: async () => [{ address: "93.184.216.34", family: 4 }],
+        },
+      },
+    );
+
+    const events = await readNdjsonEvents(stream);
+    const done = events.find((e) => e.type === "done");
+    expect(done?.scanResult.claimMatches).toHaveLength(1);
+    expect(done?.scanResult.claimMatches[0]?.status).toBe("MISMATCH");
+    expect(done?.scanResult.proofScore).toBe(88);
+  });
+
   it("validates payloads and enforces per-IP rate limiting on POST /api/scan", async () => {
     const badRes = await POST(
       new Request("http://localhost/api/scan", {

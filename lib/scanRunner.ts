@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { matchRepoClaims } from "@/lib/claimMatcher";
 import type { ScanRequest, ScanStreamEvent } from "@/lib/scanContract";
 import { calculateProofScore, computeSummaryCounts } from "@/lib/score";
 import type { CheckResult, ScanResult } from "@/lib/types";
@@ -59,7 +60,11 @@ export function createScanNdjsonStream(
           },
         });
 
-        const finalScore = calculateProofScore({ checks: orderedResults }).score;
+        const claimMatches = matchRepoClaims(orderedResults);
+        const finalScore = calculateProofScore({
+          checks: orderedResults,
+          claimMatches,
+        }).score;
         const scanResult: ScanResult = {
           id: `scan_${randomUUID()}`,
           fileName,
@@ -68,7 +73,7 @@ export function createScanNdjsonStream(
           proofScore: finalScore,
           checks: orderedResults,
           summaryCounts: computeSummaryCounts(orderedResults),
-          claimMatches: [],
+          claimMatches,
           aiSummary: null,
           extractedText,
         };
