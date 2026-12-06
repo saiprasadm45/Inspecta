@@ -225,3 +225,10 @@ export const PROOF_SCORE_WEIGHTS = {
 } as const;
 
 export const REPO_STALE_DAYS = 180;
+
+export const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta";
+export const GEMINI_MODEL = "gemini-2.5-flash";
+export const GEMINI_TIMEOUT_MS = 8000;
+export const GEMINI_MAX_PROMPT_CHARS = 12_000;
+export const AI_UNAVAILABLE_MESSAGE =
+  "AI summary unavailable right now — your checks are still 100% valid.";

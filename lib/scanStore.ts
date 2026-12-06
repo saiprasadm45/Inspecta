@@ -1,8 +1,9 @@
 import { create } from "zustand";
 import type { ExtractedLink } from "@/lib/linkClassifier";
-import type { CheckResult, ScanResult } from "@/lib/types";
+import type { AiSummary, CheckResult, ScanResult } from "@/lib/types";
 
 export type LiveScanStatus = "idle" | "scanning" | "complete" | "cancelled" | "error";
+export type AiFetchStatus = "idle" | "loading" | "done";
 
 export type ScanSessionState = {
   fileName: string | null;
@@ -18,6 +19,7 @@ export type ScanSessionState = {
   liveScore: number;
   scanError: string | null;
   scanResult: ScanResult | null;
+  aiStatus: AiFetchStatus;
   setExtractionResult: (payload: {
     fileName: string;
     fileType: "pdf" | "docx";
@@ -30,6 +32,8 @@ export type ScanSessionState = {
   startScanSession: () => void;
   recordCheckProgress: (result: CheckResult, proofScore: number) => void;
   completeScan: (scanResult: ScanResult) => void;
+  setAiLoading: () => void;
+  setAiSummaryResult: (aiSummary: AiSummary | null, aiUnavailableReason?: string) => void;
   cancelScan: () => void;
   failScan: (message: string) => void;
   reopenConfirmation: () => void;
@@ -50,6 +54,7 @@ const INITIAL_STATE = {
   liveScore: 0,
   scanError: null as string | null,
   scanResult: null as ScanResult | null,
+  aiStatus: "idle" as AiFetchStatus,
 };
 
 /** Memory-only scan session store (zero cookies, storage, or server persistence). */
@@ -95,7 +100,20 @@ export const useScanStore = create<ScanSessionState>((set) => ({
       liveScore: scanResult.proofScore,
       scanResult,
       scanError: null,
+      aiStatus: scanResult.aiSummary ? "done" : "idle",
     }),
+  setAiLoading: () => set({ aiStatus: "loading" }),
+  setAiSummaryResult: (aiSummary, aiUnavailableReason) =>
+    set((state) => ({
+      aiStatus: "done",
+      scanResult: state.scanResult
+        ? {
+            ...state.scanResult,
+            aiSummary,
+            aiUnavailableReason,
+          }
+        : null,
+    })),
   cancelScan: () =>
     set((state) => ({
       scanStatus: state.scanStatus === "complete" ? "complete" : "cancelled",

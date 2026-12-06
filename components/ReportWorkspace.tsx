@@ -2,17 +2,69 @@
 
 import { ArrowLeft, Download, FileText, RotateCcw, Shield } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { z } from "zod";
 import { ProofScoreRing } from "@/components/ProofScoreRing";
 import { ReportAiSection } from "@/components/ReportAiSection";
 import { ReportEmailSection } from "@/components/ReportEmailSection";
 import { ReportLinksTable } from "@/components/ReportLinksTable";
 import { ReportRepoSection } from "@/components/ReportRepoSection";
 import { Button } from "@/components/ui/button";
+import { AI_UNAVAILABLE_MESSAGE } from "@/lib/constants";
 import { describeProofScore, formatAuditTimestamp } from "@/lib/reportHelpers";
 import { useScanStore } from "@/lib/scanStore";
+import { AiSummarySchema } from "@/lib/types";
+
+const SummaryApiClientSchema = z.object({
+  aiSummary: AiSummarySchema.nullable(),
+  aiUnavailableReason: z.string().optional(),
+});
 
 export function ReportWorkspace() {
-  const { scanResult, resetSession } = useScanStore();
+  const { scanResult, aiStatus, setAiLoading, setAiSummaryResult, resetSession } = useScanStore();
+  const requestedScanIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!scanResult || aiStatus !== "idle" || requestedScanIdRef.current === scanResult.id) {
+      return;
+    }
+
+    requestedScanIdRef.current = scanResult.id;
+    const controller = new AbortController();
+    setAiLoading();
+
+    fetch("/api/summary", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
+      body: JSON.stringify({
+        fileName: scanResult.fileName,
+        proofScore: scanResult.proofScore,
+        summaryCounts: scanResult.summaryCounts,
+        checks: scanResult.checks,
+        claimMatches: scanResult.claimMatches,
+      }),
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          setAiSummaryResult(null, AI_UNAVAILABLE_MESSAGE);
+          return;
+        }
+        const parsed = SummaryApiClientSchema.safeParse(await res.json());
+        if (!parsed.success) {
+          setAiSummaryResult(null, AI_UNAVAILABLE_MESSAGE);
+          return;
+        }
+        setAiSummaryResult(parsed.data.aiSummary, parsed.data.aiUnavailableReason);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setAiSummaryResult(null, AI_UNAVAILABLE_MESSAGE);
+        }
+      });
+
+    return () => controller.abort();
+  }, [aiStatus, scanResult, setAiLoading, setAiSummaryResult]);
 
   if (!scanResult) {
     return (
@@ -129,6 +181,7 @@ export function ReportWorkspace() {
       <ReportAiSection
         aiSummary={scanResult.aiSummary}
         aiUnavailableReason={scanResult.aiUnavailableReason}
+        isLoading={aiStatus === "loading"}
       />
     </div>
   );

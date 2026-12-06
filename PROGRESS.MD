@@ -20,9 +20,9 @@ move it from Next to Done, tick the box, and commit.
 - [x] P7 — Email typo check (FR-17) + Proof Score algorithm (FR-27) + unit tests
 - [x] P8 — Live scan screen with streaming results (screen S2)
 - [x] P9 — Report card screen + print stylesheet (screen S3, FR-28)
+- [x] P10 — Gemini summary route + graceful fallback (FR-23 to FR-26)
 
 ## Next (do in this order)
-- [ ] P10 — Gemini summary route + graceful fallback (FR-23 to FR-26)
 - [ ] P11 — Claim-vs-repo matcher (FR-21, FR-22)
 - [ ] P12 — Responsive + accessibility + SEO polish
 - [ ] P13 — Playwright e2e tests + final QA
