@@ -10,9 +10,13 @@ if (typeof window !== "undefined") {
 export type ServerEnv = {
   readonly GITHUB_TOKEN: string | undefined;
   readonly GEMINI_API_KEY: string | undefined;
+  readonly VISITOR_COUNTER_URL: string | undefined;
+  readonly VISITOR_COUNTER_TOKEN: string | undefined;
 };
 
-function readOptionalEnv(name: "GITHUB_TOKEN" | "GEMINI_API_KEY"): string | undefined {
+function readOptionalEnv(
+  name: "GITHUB_TOKEN" | "GEMINI_API_KEY" | "VISITOR_COUNTER_URL" | "VISITOR_COUNTER_TOKEN",
+): string | undefined {
   const raw = process.env[name];
   if (typeof raw !== "string") {
     return undefined;
@@ -33,5 +37,7 @@ export function getServerEnv(): ServerEnv {
   return {
     GITHUB_TOKEN: readOptionalEnv("GITHUB_TOKEN"),
     GEMINI_API_KEY: readOptionalEnv("GEMINI_API_KEY"),
+    VISITOR_COUNTER_URL: readOptionalEnv("VISITOR_COUNTER_URL"),
+    VISITOR_COUNTER_TOKEN: readOptionalEnv("VISITOR_COUNTER_TOKEN"),
   };
 }
