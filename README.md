@@ -136,6 +136,10 @@ GEMINI_API_KEY=your_gemini_api_key_here
 
 # Optional: raises GitHub REST API rate limit from 60 req/hr to 5,000 req/hr
 GITHUB_TOKEN=your_github_personal_access_token_here
+
+# Optional: Cloudflare Worker + Durable Object endpoint and Bearer secret for navbar visitor counter
+VISITOR_COUNTER_URL=https://your-worker.your-subdomain.workers.dev
+VISITOR_COUNTER_TOKEN=your_worker_auth_token_here
 ```
 
 ### 3. Run Locally
@@ -157,7 +161,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run start` | Serve production build |
 | `npm run lint` | Run ESLint across the repository |
 | `npx tsc --noEmit` | Run strict TypeScript typecheck |
-| `npm test` | Run Vitest unit & route integration suite (`80` tests) |
+| `npm test` | Run Vitest unit & route integration suite (`82` tests) |
 | `npm run test:e2e` | Run Playwright E2E Chromium suite against production server |
 
 ### Walkthrough
@@ -184,8 +188,10 @@ app/
     extract/route.ts       # In-memory PDF/DOCX extraction + magic-byte validation
     scan/route.ts          # NDJSON streaming verification engine
     summary/route.ts       # NDJSON streaming / JSON Gemini recruiter summary
-components/                # UI primitives, HeroLanding, UploadWorkspace, ScanWorkspace, ReportWorkspace
-lib/                       # Extraction, SSRF guard, verdict state machine, claim matcher, Proof Score, streaming
+    visitors/route.ts      # Authenticated proxy to Cloudflare Worker visitor counter
+components/                # UI primitives, HeroLanding, UploadWorkspace, ScanWorkspace, ReportWorkspace, VisitorCounter
+lib/                       # Extraction, SSRF guard, verdict state machine, claim matcher, Proof Score, streaming, visitorCounter
+cloudflare-worker/         # Standalone Cloudflare Worker + Durable Object (VisitorCounterDO) global atomic counter
 e2e/                       # Playwright Chromium end-to-end specs
 ```
 
