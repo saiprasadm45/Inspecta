@@ -3,6 +3,7 @@
 import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { VisitorCounter } from "@/components/VisitorCounter";
 import { useScanStore } from "@/lib/scanStore";
 
 export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
@@ -49,6 +50,7 @@ export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
         </div>
 
         <div className="flex items-center gap-2">
+          <VisitorCounter />
           <ThemeToggle />
           {showUploadCta ? (
             <Link
