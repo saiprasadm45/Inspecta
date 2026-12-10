@@ -27,6 +27,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+  },
   keywords: [
     "resume link checker",
     "resume proof auditor",
