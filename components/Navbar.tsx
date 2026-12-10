@@ -12,17 +12,19 @@ export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
     <header className="no-print sticky top-0 z-40 w-full border-b border-border bg-background">
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-8"
+        className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-8 sm:py-4"
       >
-        <div className="flex items-center gap-8">
+        <div className="flex min-w-0 items-center gap-4 md:gap-8">
           <Link
             href="/"
             onClick={() => resetSession()}
-            className="flex min-h-[44px] items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover rounded-lg px-1"
+            className="flex min-h-[44px] shrink-0 items-center rounded-lg px-1 font-display text-lg font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover"
           >
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 580 120"
-                 width="160">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 385 110"
+              className="h-7 w-auto sm:h-8"
+            >
 
               <title>Inspecta</title>
 
@@ -75,7 +77,7 @@ export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <VisitorCounter />
           <ThemeToggle />
           {showUploadCta ? (
@@ -86,7 +88,7 @@ export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
                   resetSession();
                 }
               }}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary px-3 py-2 font-mono text-xs font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center justify-center rounded-lg bg-primary px-2.5 py-2 font-mono text-xs font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover sm:px-4 sm:text-sm"
             >
               Upload Resume
             </Link>
