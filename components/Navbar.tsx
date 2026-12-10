@@ -1,6 +1,5 @@
 "use client";
 
-import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { VisitorCounter } from "@/components/VisitorCounter";
@@ -21,8 +20,35 @@ export function Navbar({ showUploadCta = true }: { showUploadCta?: boolean }) {
             onClick={() => resetSession()}
             className="flex min-h-[44px] items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-hover rounded-lg px-1"
           >
-            <ShieldCheck className="h-5 w-5 text-accent-text" aria-hidden="true" />
-            <span>Inspecta</span>
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 580 120"
+                 width="160">
+
+              <title>Inspecta</title>
+
+              <g transform="translate(12 10)">
+                <path d="M4 9H55L44 21H22V39H11V21H4Z"
+                      fill="var(--logo-bracket)"/>
+
+                <path d="M11 47H22V65H44L55 77H4V65H11Z"
+                      fill="var(--logo-bracket)"/>
+
+                <path d="M31 21H43V65H31Z"
+                      fill="var(--logo-accent)"/>
+
+                <path d="M22 39H31V47H22Z"
+                      fill="var(--logo-accent)"/>
+              </g>
+
+              <text x="67" y="85"
+                    fontFamily="Inter, Helvetica, Arial, sans-serif"
+                    fontSize="77"
+                    fontWeight="700"
+                    letterSpacing="-1"
+                    fill="var(--logo-wordmark)">nspecta</text>
+
+            </svg>
+
           </Link>
 
           <div className="hidden items-center gap-2 md:flex">
