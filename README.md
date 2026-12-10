@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/favicon.svg" alt="Inspecta logo" width="48" />
+
 # Inspecta
 
 **Your resume makes claims. Inspecta checks the proof — with zero database.**
@@ -10,12 +12,13 @@ A privacy-first, zero-retention resume proof auditor that extracts links, verifi
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Zod](https://img.shields.io/badge/Zod-4-3E67B1?style=flat-square&logo=zod&logoColor=white)](https://zod.io/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-Durable_Objects-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white)](https://workers.cloudflare.com/)
 [![Vitest](https://img.shields.io/badge/Vitest-4-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?style=flat-square&logo=playwright&logoColor=white)](https://playwright.dev/)
 
 <br />
 
-![Inspecta — Zero-Database Resume Proof Auditor](public/hero-preview.jpg)
+![Inspecta — Zero-Database Resume Proof Auditor](public/hero-preview.png)
 
 </div>
 
@@ -93,7 +96,8 @@ flowchart LR
 | **State** | Zustand (Memory-only) | Ephemeral client store cleared on tab close or reset |
 | **Document Parsing** | `pdfjs-dist` · `unpdf` · `mammoth` | In-memory PDF annotation/text & DOCX extraction |
 | **AI Summary** | ![Google Gemini](https://img.shields.io/badge/Gemini_API-Flash-4285F4?style=flat-square&logo=googlegemini&logoColor=white) | Bounded, streaming recruiter feedback with model auto-discovery & fallback |
-| **Testing** | ![Vitest](https://img.shields.io/badge/Vitest-4-6E9F18?style=flat-square&logo=vitest&logoColor=white) + ![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?style=flat-square&logo=playwright&logoColor=white) | 80 unit/integration tests + 7 full Chromium E2E journeys |
+| **Visitor Counter** | ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Durable_Objects-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white) | Atomic global persistent counter with zero IPs, cookies, or database |
+| **Testing** | ![Vitest](https://img.shields.io/badge/Vitest-4-6E9F18?style=flat-square&logo=vitest&logoColor=white) + ![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?style=flat-square&logo=playwright&logoColor=white) | 82 unit/integration tests + 7 full Chromium E2E journeys |
 
 ---
 
@@ -102,7 +106,7 @@ flowchart LR
 Inspecta is built to protect both **user resume data** and **server credentials**:
 
 - **Zero Server Persistence & Zero Cookies:** No database, no filesystem writes, no user accounts, and no `document.cookie` / server `cookies()`. Session state lives strictly in browser RAM (`useScanStore`) and resets on tab close, navigation home, or `"Scan new resume"`. Theme preference uses only `localStorage["inspecta-theme"]`.
-- **Zero Client Secret Exposure:** `GEMINI_API_KEY` and `GITHUB_TOKEN` are accessed exclusively through server-guarded [lib/env.ts](lib/env.ts) (throws immediately if imported in a browser context), never prefixed with `NEXT_PUBLIC_`, never logged, and never sent in query parameters or client payloads.
+- **Zero Client Secret Exposure:** `GEMINI_API_KEY`, `GITHUB_TOKEN`, `VISITOR_COUNTER_URL`, and `VISITOR_COUNTER_TOKEN` are accessed exclusively through server-guarded [lib/env.ts](lib/env.ts) (throws immediately if imported in a browser context), never prefixed with `NEXT_PUBLIC_`, never logged, and never sent in query parameters or client payloads.
 - **SSRF & Redirect Defense ([lib/ssrf.ts](lib/ssrf.ts)):** Blocks `localhost`, `.internal`, `.local`, loopback (`127.0.0.1`, `::1`), link-local/cloud metadata (`169.254.169.254`), and all RFC 1918 / IPv6 ULA private ranges — re-validating resolved DNS records and every manual redirect hop (`<= 5` hops).
 - **Minimal Payload to Gemini:** `/api/summary` sends only structured check metadata and truncated public demo HTML snippets (`<= 350` chars per link) — never raw full resume text.
 - **RAM Cache Context Stripping:** The 10-minute in-memory URL verdict cache strips resume-specific context (`anchorText`, `contextText`, `rawUrl`) before storing, retaining only public URL availability facts.
@@ -192,6 +196,7 @@ app/
 components/                # UI primitives, HeroLanding, UploadWorkspace, ScanWorkspace, ReportWorkspace, VisitorCounter
 lib/                       # Extraction, SSRF guard, verdict state machine, claim matcher, Proof Score, streaming, visitorCounter
 cloudflare-worker/         # Standalone Cloudflare Worker + Durable Object (VisitorCounterDO) global atomic counter
+public/                    # Static assets including SVG favicon (favicon.svg) and preview screenshot
 e2e/                       # Playwright Chromium end-to-end specs
 ```
 
