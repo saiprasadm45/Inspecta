@@ -251,6 +251,46 @@ test.describe("Inspecta end-to-end journeys", () => {
     await expect(htmlElement).not.toHaveClass(/dark/);
   });
 
+  test("navbar and public pages remain responsive across 320px, 375px, 768px, and 1280px viewports", async ({
+    page,
+  }) => {
+    const viewports = [
+      { width: 320, height: 720 },
+      { width: 375, height: 812 },
+      { width: 768, height: 1024 },
+      { width: 1280, height: 800 },
+    ];
+    const routes = ["/", "/upload", "/how-it-works", "/privacy"];
+
+    for (const vp of viewports) {
+      await page.setViewportSize(vp);
+      for (const route of routes) {
+        await page.goto(route);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth,
+        );
+        expect(overflow, `Horizontal overflow on ${route} at ${vp.width}px`).toBe(false);
+
+        const nav = page.getByRole("navigation", { name: "Primary Navigation" });
+        const navBox = await nav.boundingBox();
+        expect(navBox).not.toBeNull();
+        if (navBox) {
+          expect(navBox.width).toBeLessThanOrEqual(vp.width);
+        }
+
+        if (route !== "/upload") {
+          const uploadBtn = nav.getByRole("link", { name: "Upload Resume" });
+          const btnBox = await uploadBtn.boundingBox();
+          expect(btnBox).not.toBeNull();
+          if (btnBox) {
+            expect(btnBox.x + btnBox.width).toBeLessThanOrEqual(vp.width);
+            expect(btnBox.height).toBeLessThanOrEqual(52);
+          }
+        }
+      }
+    }
+  });
+
   test("homepage hero Get Started routes to dedicated upload page", async ({ page }) => {
     await page.goto("/");
 

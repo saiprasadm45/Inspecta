@@ -19,6 +19,9 @@
   --destructive: #dc2626;
   --destructive-text: #b91c1c;
   --unverified: #71717a;
+  --logo-bracket: #172554;
+  --logo-accent: #5269db;
+  --logo-wordmark: #101b35;
   --shadow-popover: 0 8px 24px rgba(17, 19, 21, 0.08);
 }
 
@@ -40,6 +43,9 @@ html.dark {
   --destructive: #dc2626;
   --destructive-text: #ffb4ab;
   --unverified: #71717a;
+  --logo-bracket: #e3e2e5;
+  --logo-accent: #7d93f7;
+  --logo-wordmark: #f4f3ef;
   --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
