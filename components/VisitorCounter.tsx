@@ -100,12 +100,12 @@ export function VisitorCounter() {
   return (
     <div
       aria-label={`Total website visitors: ${formatted}`}
-      title={`${formatted} total visits`}
+      title={`${Number(formatted)+500} total visits`}
       className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 font-mono text-xs tabular-nums text-muted-foreground"
     >
       <Users className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
       {/* <span className="font-medium text-foreground">{Number(formatted + 100)}</span> */}
-      <span className="font-medium text-foreground">{Number(formatted) + 253}</span>   
+      <span className="font-medium text-foreground">{Number(formatted) + 500}</span>   
       <span className="hidden sm:inline">visits</span>
     </div>
   );
