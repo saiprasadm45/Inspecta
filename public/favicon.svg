@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 86" fill="none">
+  <title>Inspecta</title>
+  <g transform="translate(11 0)">
+    <path d="M4 9H55L44 21H22V39H11V21H4Z" fill="#172554" />
+    <path d="M11 47H22V65H44L55 77H4V65H11Z" fill="#172554" />
+    <path d="M31 21H43V65H31Z" fill="#5269DB" />
+    <path d="M22 39H31V47H22Z" fill="#5269DB" />
+  </g>
+</svg>
